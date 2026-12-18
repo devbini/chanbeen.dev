@@ -28,29 +28,36 @@ const PROFILE_IMAGE_URL = (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '') + '/res
 const TOC_ITEMS = [
     { id: 'profile', text: 'Intro', level: 2 },
     { id: 'experience', text: 'Work Experience', level: 2 },
-    { id: 'contribution', text: 'Open Source', level: 2 },
-    { id: 'paper', text: 'Paper', level: 2 },
-    { id: 'projects', text: 'Side Projects & Collaborations', level: 2 },
     { id: 'skills', text: 'Technical Skills', level: 2 },
+    { id: 'contribution', text: 'Open Source', level: 2 },
+    { id: 'projects', text: 'Side Projects & Collaborations', level: 2 },
+    { id: 'paper', text: 'Research & Publications', level: 2 },
     { id: 'education', text: 'Education', level: 2 },
-    { id: 'awards', text: 'Awards & Certs', level: 2 },
-    { id: 'others', text: 'Others', level: 2 },
+    { id: 'awards', text: 'Awards & Certifications', level: 2 },
+    { id: 'others', text: 'Professional Activities', level: 2 },
 ];
 
 const MAIN_SKILLS = new Set([
+    'AWS',
+    'Azure',
+    'Linux',
+    'Docker',
+    'Kubernetes',
+    'Jenkins',
+    'GitLab',
+    'GitOps',
+    'Argo CD',
+    'Terraform',
+    'Ansible',
+    'Grafana',
+    'Prometheus',
     'Java',
     'Spring Boot',
     'Kotlin',
-    'JPA',
-    'AWS',
-    'Azure',
-    'Docker',
-    'Jenkins',
-    'MySQL',
-    'Redis',
     'React',
     'Next.js',
-    'TypeScript',
+    'MySQL',
+    'Redis',
 ]);
 
 export default function AboutClientPage() {
@@ -187,14 +194,13 @@ export default function AboutClientPage() {
                 <HeroContent>
                     <MetaInfo>
                         <span className="job-title">
-                            <Terminal size={14} /> Full-Stack Engineer | DevOps | Cloud
-                            Infrastructure
+                            <Terminal size={14} /> DevOps Engineer | Software & Cloud Infrastructure
                         </span>
                         <div className="social-links">
-                            <a href="https://github.com/devbini" target="_blank">
+                            <a href="https://github.com/devbini" target="_blank" rel="noopener noreferrer">
                                 <Github size={16} /> GitHub
                             </a>
-                            <a href="https://www.linkedin.com/in/chanbeen" target="_blank">
+                            <a href="https://www.linkedin.com/in/chanbeen" target="_blank" rel="noopener noreferrer">
                                 <Linkedin size={16} /> LinkedIn
                             </a>
                             <a href="mailto:contact@chanbeen.com">
@@ -206,9 +212,9 @@ export default function AboutClientPage() {
                         김찬빈 <span className="eng">Chanbeen Kim</span>
                     </HeroTitle>
                     <p className="hero-desc">
-                        서비스 구조를 이해하고, 코드와 인프라를 함께 개선해 온 엔지니어
+                        소프트웨어 개발 경험을 바탕으로 안정적인 클라우드 인프라와 운영 환경을 설계합니다.
                         <br />
-                        도움이 되는 서비스를 만들기 위해, 기능을 넘어 구조와 운영까지 개선합니다.
+                        코드부터 배포, 관측성까지 서비스의 전체 생명주기를 함께 고민합니다.
                     </p>
                 </HeroContent>
             </HeroSection>
@@ -222,24 +228,24 @@ export default function AboutClientPage() {
                             <div className="text">
                                 <p className="headline">
                                     <strong>
-                                        코드와 인프라를 함께 보며 문제를 구조적으로 풀어온 엔지니어
-                                        김찬빈입니다.
+                                        소프트웨어와 인프라의 경계를 넘어 문제를 해결하는 DevOps
+                                        엔지니어 김찬빈입니다.
                                     </strong>
                                 </p>
                                 <p>
-                                    기능 구현만으로 끝내지 않고, 성능 병목이 있으면 데이터 처리
-                                    구조를 다시 보고, 운영 비용과 배포 흐름이 비효율적이면 인프라와
-                                    자동화까지 함께 손봤습니다. 대표적으로{' '}
+                                    7년 이상의 소프트웨어 엔지니어링 경험을 바탕으로 애플리케이션
+                                    개발부터 데이터 처리 최적화, 클라우드 인프라 구축, 배포 자동화와
+                                    서비스 운영까지 경험해 왔습니다.{' '}
                                     <Highlight>100만 건 처리 시간을 5분에서 10초로 단축</Highlight>
-                                    하며 제품 사용성을 실제로 개선한 경험이 있습니다.
+                                    하는 등 시스템의 병목을 분석하고 구조를 개선해 왔습니다.
                                 </p>
                                 <p>
-                                    실시간 처리, 웹 기반 협업 기능, 온프레미스 배포 자동화처럼
-                                    코드와 운영이 맞물리는 영역을 꾸준히 맡아왔고,{' '}
-                                    <Highlight>사람의 손이 덜 타는 자동화된 플랫폼</Highlight>을
-                                    만드는 일에 특히 관심이 있습니다. 지금은 그 경험을 바탕으로
-                                    코드, 데이터, 인프라를 함께 보는 DevOps·Cloud 엔지니어링으로 더
-                                    깊게 확장하고 있습니다.
+                                    Kubernetes 기반 GitOps, IaC, CI/CD 및 관측성 환경을 구축하며
+                                    개발과 운영을 연결해 왔습니다. 온프레미스와 클라우드 환경에서의 경험을
+                                    바탕으로{' '}
+                                    <Highlight>안정적이고 반복 가능한 운영 환경</Highlight>을 만들고,
+                                    개발자가 서비스 개발에 집중할 수 있는 자동화와 신뢰성 향상에
+                                    집중하고 있습니다.
                                 </p>
                             </div>
                             <div className="profile-img">
@@ -258,34 +264,51 @@ export default function AboutClientPage() {
                     <Section id="experience">
                         <SectionTitle>Work Experience</SectionTitle>
                         <Timeline>
+                            {/* 2027년 1월 입사 이후 공개 기준 */}
                             <TimelineItem>
                                 <div className="date-col">
-                                    <span className="period">2025.04 - Present</span>
+                                    <span className="period">2027.01 - Present</span>
+                                </div>
+                                <div className="content-col">
+                                    <h3 className="company">GS네오텍 (GS Neotek)</h3>
+                                    <p className="role">AI DevOps Engineer</p>
+                                    <p className="desc">AI 솔루션 DevOps 담당</p>
+                                </div>
+                            </TimelineItem>
+                            <TimelineItem>
+                                <div className="date-col">
+                                    <span className="period">2025.04 - 2026.12</span>
                                 </div>
                                 <div className="content-col">
                                     <h3 className="company">(주)웨어밸리 (WareValley)</h3>
                                     <p className="role">
-                                        기술연구소 시트러스팀 / 선임 연구원 (Full Stack)
+                                        기술연구소 시트러스팀 / 선임 연구원 (Full Stack & DevOps)
                                     </p>
                                     <p className="desc">
-                                        데이터베이스 보안 및 성능 관리 솔루션을 제공하는 B2B SaaS
-                                        기업
+                                        데이터베이스 보안 및 성능 관리 솔루션을 제공하는 엔터프라이즈 소프트웨어 기업
                                     </p>
                                     <p className="role">DevOps & Infra</p>
                                     <ul className="details">
                                         <li>
                                             <strong>
-                                                개발과 QA가 제품을 같은 조건에서 확인할 수 있도록
-                                                k3s 기반 내부 컨테이너 환경 신규 구축
+                                                외부망에서 개발과 QA를 위한 k3s 기반 컨테이너 환경 신규 구축
                                             </strong>
                                         </li>
                                         <li>
-                                            Jenkins 빌드와 GitLab Container Registry 이미지 저장,
-                                            manifest 갱신과 Argo CD Sync를 연결한 GitOps 배포 자동화
+                                            Jenkins·Kaniko 기반 이미지 빌드와 GitLab Container Registry,
+                                            매니페스트 갱신 및 Argo CD Sync를 연결한 GitOps 배포 자동화
                                         </li>
                                         <li>
                                             Ansible로 서버 초기 설정과 운영 도구 설치 표준화,
                                             Terraform으로 GitLab 계정, 그룹, Webhook 관리 코드화
+                                        </li>
+                                        <li>
+                                            Grafana·Loki·Tempo·Prometheus·Alloy 기반 통합 관측성 환경
+                                            구축 및 로그·메트릭·트레이스 수집 구성
+                                        </li>
+                                        <li>
+                                            GitLab·Jenkins·Container Registry 등 사내 개발 인프라 운영,
+                                            릴리즈 노트 자동화 및 Kubernetes 리소스 문제 분석
                                         </li>
                                     </ul>
                                     <p className="role">Product Development</p>
@@ -296,7 +319,7 @@ export default function AboutClientPage() {
                                         </li>
                                         <li>
                                             VisualVM으로 Excel 업로드 병목을 분석하고 DOM 파싱을 SAX
-                                            스트리밍 방식으로 전환해 메모리 사용량
+                                            스트리밍 방식으로 전환해 메모리 사용량{' '}
                                             <strong>15GB → 4GB</strong>로 감소
                                         </li>
                                         <li>
@@ -310,7 +333,7 @@ export default function AboutClientPage() {
                                             추가, VisualVM 기반 메모리 누수 확인 및 수정
                                         </li>
                                         <li>
-                                            웹 기반 SSH/TELNET/RDP 터미널, 실시간 채팅, 코웤 에디터
+                                            웹 기반 SSH/TELNET/RDP 터미널, 실시간 채팅, 협업 에디터
                                             등 웹 기반 엔터프라이즈 기능 확장
                                         </li>
                                     </ul>
@@ -343,7 +366,7 @@ export default function AboutClientPage() {
                                             Security·JWT 기반 인증 로직 구현
                                         </li>
                                         <li>
-                                            500만 건 이상 누적 계측 데이터의 집계 쿼리를
+                                            500만 건 이상 누적 계측 데이터의 집계 쿼리를{' '}
                                             <strong>45.9초 → 0.03초</strong>로 개선. 서브쿼리를 LEFT
                                             JOIN으로 전환하고 복합 인덱스를 적용한 뒤, 집계 로직
                                             분리와 범위 파티셔닝으로 추가 최적화
@@ -365,6 +388,189 @@ export default function AboutClientPage() {
                                 </div>
                             </TimelineItem>
                         </Timeline>
+                    </Section>
+
+                    {/* Skills */}
+                    <Section id="skills">
+                        <SectionHeader
+                            $clickable
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => toggleSection('skills')}
+                            onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'skills')}
+                        >
+                            <SectionTitle>Technical Skills</SectionTitle>
+                            <SectionToggle
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleSection('skills');
+                                }}
+                                aria-expanded={!collapsedSections.skills}
+                                aria-controls="skills-content"
+                            >
+                                {collapsedSections.skills ? (
+                                    <Plus size={14} />
+                                ) : (
+                                    <Minus size={14} />
+                                )}
+                            </SectionToggle>
+                        </SectionHeader>
+                        <SectionContent id="skills-content" $collapsed={collapsedSections.skills}>
+                            <SkillGrid>
+                                <SkillBox>
+                                    <h4>
+                                        <Terminal size={14} /> Cloud & Infrastructure
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'AWS',
+                                            'Azure',
+                                            'Linux',
+                                            'Terraform',
+                                            'Ansible',
+                                            'Nginx',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillBox>
+                                <SkillBox>
+                                    <h4>
+                                        <Terminal size={14} /> Container & Orchestration
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'Kubernetes',
+                                            'k3s',
+                                            'k3d',
+                                            'Docker',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillBox>
+                                <SkillBox>
+                                    <h4>
+                                        <GitPullRequest size={14} /> CI/CD & GitOps
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'Jenkins',
+                                            'Argo CD',
+                                            'GitLab',
+                                            'GitHub',
+                                            'GitOps',
+                                            'Kaniko',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillBox>
+                                <SkillBox>
+                                    <h4>
+                                        <Server size={14} /> Observability & Reliability
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'Grafana',
+                                            'Prometheus',
+                                            'Loki',
+                                            'Tempo',
+                                            'Alloy',
+                                            'CloudWatch',
+                                            'k6',
+                                            'JMeter',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillBox>
+                                <SkillBox>
+                                    <h4>
+                                        <Code2 size={14} /> AI & Automation
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'Ollama',
+                                            'LLM Integration',
+                                            'LangGraph (Speaking)',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillBox>
+                                <SkillBox>
+                                    <h4>
+                                        <Server size={14} /> Backend Engineering
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'Java',
+                                            'Spring Boot',
+                                            'Kotlin',
+                                            'JPA',
+                                            'Node.js',
+                                            'Go',
+                                            'WebSocket',
+                                            'MQTT',
+                                            'SSE',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillBox>
+                                <SkillBox>
+                                    <h4>
+                                        <Code2 size={14} /> Frontend Engineering
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'React',
+                                            'Next.js',
+                                            'TypeScript',
+                                            'HTML/CSS',
+                                            'Chart.js',
+                                            'Three.js',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillBox>
+                                <SkillBox>
+                                    <h4>
+                                        <Database size={14} /> Data & Storage
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'MySQL',
+                                            'PostgreSQL',
+                                            'Redis',
+                                            'MSSQL',
+                                            'MariaDB',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillBox>
+                            </SkillGrid>
+                        </SectionContent>
                     </Section>
 
                     {/* Open Source */}
@@ -404,7 +610,7 @@ export default function AboutClientPage() {
                                         <h3>ArgoCD (Kubernetes GitOps)</h3>
                                         <p className="sub">Contributor (Pull Request #25906)</p>
                                     </div>
-                                    <Badge $variant="purple">Open PR</Badge>
+                                    <Badge $variant="purple">Pull Request</Badge>
                                 </div>
                                 <p className="desc">
                                     ArgoCD CLI로 클러스터 추가 시, 번들링된 내부 Redis 대신{' '}
@@ -419,7 +625,7 @@ export default function AboutClientPage() {
                                 </div>
                                 <a
                                     href="https://github.com/argoproj/argo-cd/pull/25906"
-                                    target="_blank"
+                                    target="_blank" rel="noopener noreferrer"
                                     className="link"
                                 >
                                     <GitPullRequest size={14} /> View Pull Request
@@ -433,15 +639,15 @@ export default function AboutClientPage() {
                                         <h3>Lettuce (Advanced Java Redis Client)</h3>
                                         <p className="sub">Contributor (Pull Request #3387)</p>
                                     </div>
-                                    <Badge $variant="purple">Open PR</Badge>
+                                    <Badge $variant="purple">Pull Request</Badge>
                                 </div>
                                 <p className="desc">
                                     Spring Boot의 기본 Redis 클라이언트인 <strong>Lettuce</strong>의
-                                    클러스터 성능 최적화 PR으로
+                                    클러스터 성능 최적화 PR로
                                     <br />
-                                    Redis Cluster 환경에서 키 파티셔닝 과정 중 발생하는 오버헤드를
-                                    줄이기 위해 <code>MGET</code>을 <code>GET</code>으로
-                                    최적화했습니다.
+                                    Redis Cluster 환경에서 키 파티셔닝 결과 키가 하나뿐인 파티션은{' '}
+                                    <code>MGET</code> 대신 <code>GET</code>을 사용하도록 해
+                                    오버헤드를 줄였습니다.
                                 </p>
                                 <div className="tech-stack-row">
                                     <TechTag>Java</TechTag>
@@ -449,7 +655,7 @@ export default function AboutClientPage() {
                                 </div>
                                 <a
                                     href="https://github.com/redis/lettuce/pull/3387"
-                                    target="_blank"
+                                    target="_blank" rel="noopener noreferrer"
                                     className="link"
                                 >
                                     <GitPullRequest size={14} /> View Pull Request
@@ -483,66 +689,10 @@ export default function AboutClientPage() {
                                 </div>
                                 <a
                                     href="https://github.com/NARUBROWN/Spine/pull/2"
-                                    target="_blank"
+                                    target="_blank" rel="noopener noreferrer"
                                     className="link"
                                 >
                                     <GitPullRequest size={14} /> View Merged PR
-                                </a>
-                            </ProjectCard>
-                        </SectionContent>
-                    </Section>
-
-                    {/* Paper */}
-                    <Section id="paper">
-                        <SectionHeader
-                            $clickable
-                            role="button"
-                            tabIndex={0}
-                            onClick={() => toggleSection('paper')}
-                            onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'paper')}
-                        >
-                            <SectionTitle>Paper</SectionTitle>
-                            <SectionToggle
-                                type="button"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    toggleSection('paper');
-                                }}
-                                aria-expanded={!collapsedSections.paper}
-                                aria-controls="paper-content"
-                            >
-                                {collapsedSections.paper ? <Plus size={14} /> : <Minus size={14} />}
-                            </SectionToggle>
-                        </SectionHeader>
-                        <SectionContent id="paper-content" $collapsed={collapsedSections.paper}>
-                            <ProjectCard>
-                                <div className="card-header">
-                                    <div>
-                                        <h3>
-                                            클라우드 환경의 소규모 인스턴스에서 보안 솔루션이 웹
-                                            서비스 성능에 미치는 영향
-                                        </h3>
-                                        <p className="sub">KCI 등재 (한국테러학회보 18권 4호)</p>
-                                    </div>
-                                    <Badge $variant="purple">KCI Accredited</Badge>
-                                </div>
-                                <p className="desc">
-                                    클라우드 소규모 인스턴스(AWS t2.micro) 환경에서 보안 솔루션
-                                    적용이 웹 서비스 성능에 미치는 영향을 실험 분석한 논문입니다.
-                                    DPI(Deep Packet Inspection)를 수행하는 Suricata 등 고부하 솔루션
-                                    적용 시 CPU 크레딧 고갈로 인한 가용성 저해 현상을 확인했습니다.
-                                </p>
-                                <div className="tech-stack-row">
-                                    <TechTag>Cloud Security</TechTag>
-                                    <TechTag>AWS</TechTag>
-                                    <TechTag>Performance Analysis</TechTag>
-                                </div>
-                                <a
-                                    href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003284473"
-                                    target="_blank"
-                                    className="link"
-                                >
-                                    <FileText size={14} /> View Paper (KCI)
                                 </a>
                             </ProjectCard>
                         </SectionContent>
@@ -670,7 +820,7 @@ export default function AboutClientPage() {
                                     </ul>
                                     <a
                                         href="https://github.com/devbini/git-svn-reviewbot"
-                                        target="_blank"
+                                        target="_blank" rel="noopener noreferrer"
                                         className="link"
                                         style={{ marginTop: '1rem', display: 'inline-flex' }}
                                     >
@@ -681,7 +831,7 @@ export default function AboutClientPage() {
                                 <ProjectCard>
                                     <div className="card-header">
                                         <h3>AWS Cloud Clubs at DGU Website</h3>
-                                        <Badge $variant="gray">Personal Project</Badge>
+                                        <Badge $variant="gray">Community Project</Badge>
                                     </div>
                                     <p className="role">Cloud & Fullstack</p>
                                     <div className="tech-stack-row">
@@ -717,7 +867,7 @@ export default function AboutClientPage() {
                                     </ul>
                                     <a
                                         href="https://acc-dgu.com/"
-                                        target="_blank"
+                                        target="_blank" rel="noopener noreferrer"
                                         className="link"
                                         style={{ marginTop: '1rem', display: 'inline-flex' }}
                                     >
@@ -756,7 +906,7 @@ export default function AboutClientPage() {
                                     </ul>
                                     <a
                                         href="https://github.com/devbini/today-menu"
-                                        target="_blank"
+                                        target="_blank" rel="noopener noreferrer"
                                         className="link"
                                         style={{ marginTop: '1rem', display: 'inline-flex' }}
                                     >
@@ -767,121 +917,59 @@ export default function AboutClientPage() {
                         </SectionContent>
                     </Section>
 
-                    {/* Skills */}
-                    <Section id="skills">
+                    {/* Paper */}
+                    <Section id="paper">
                         <SectionHeader
                             $clickable
                             role="button"
                             tabIndex={0}
-                            onClick={() => toggleSection('skills')}
-                            onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'skills')}
+                            onClick={() => toggleSection('paper')}
+                            onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'paper')}
                         >
-                            <SectionTitle>Technical Skills</SectionTitle>
+                            <SectionTitle>Research & Publications</SectionTitle>
                             <SectionToggle
                                 type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    toggleSection('skills');
+                                    toggleSection('paper');
                                 }}
-                                aria-expanded={!collapsedSections.skills}
-                                aria-controls="skills-content"
+                                aria-expanded={!collapsedSections.paper}
+                                aria-controls="paper-content"
                             >
-                                {collapsedSections.skills ? (
-                                    <Plus size={14} />
-                                ) : (
-                                    <Minus size={14} />
-                                )}
+                                {collapsedSections.paper ? <Plus size={14} /> : <Minus size={14} />}
                             </SectionToggle>
                         </SectionHeader>
-                        <SectionContent id="skills-content" $collapsed={collapsedSections.skills}>
-                            <SkillGrid>
-                                <SkillBox>
-                                    <h4>
-                                        <Terminal size={14} /> DevOps & Infra
-                                    </h4>
-                                    <div className="tags">
-                                        {[
-                                            'AWS',
-                                            'Azure',
-                                            'Docker',
-                                            'Jenkins',
-                                            'Kubernetes',
-                                            'GitOps',
-                                            'ArgoCD',
-                                            'Terraform',
-                                            'Ansible',
-                                            'GitHub',
-                                            'Linux',
-                                            'k3s',
-                                            'GitLab',
-                                            'Prometheus',
-                                            'Grafana',
-                                            'k6',
-                                        ].map((s) => (
-                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
-                                                {s}
-                                            </SkillTag>
-                                        ))}
+                        <SectionContent id="paper-content" $collapsed={collapsedSections.paper}>
+                            <ProjectCard>
+                                <div className="card-header">
+                                    <div>
+                                        <h3>
+                                            클라우드 환경의 소규모 인스턴스에서 보안 솔루션이 웹
+                                            서비스 성능에 미치는 영향
+                                        </h3>
+                                        <p className="sub">KCI 등재 (한국테러학회보 18권 4호, 2025.12)</p>
                                     </div>
-                                </SkillBox>
-                                <SkillBox>
-                                    <h4>
-                                        <Server size={14} /> Backend
-                                    </h4>
-                                    <div className="tags">
-                                        {[
-                                            'Java',
-                                            'Spring Boot',
-                                            'Kotlin',
-                                            'JPA',
-                                            'Node.js',
-                                            'Express.js',
-                                            'Python',
-                                            'Go',
-                                            'WebSocket',
-                                            'MQTT',
-                                            'SSE',
-                                        ].map((s) => (
-                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
-                                                {s}
-                                            </SkillTag>
-                                        ))}
-                                    </div>
-                                </SkillBox>
-                                <SkillBox>
-                                    <h4>
-                                        <Code2 size={14} /> Frontend
-                                    </h4>
-                                    <div className="tags">
-                                        {[
-                                            'React',
-                                            'Next.js',
-                                            'TypeScript',
-                                            'HTML/CSS',
-                                            'Chart.js',
-                                            'Three.js',
-                                        ].map((s) => (
-                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
-                                                {s}
-                                            </SkillTag>
-                                        ))}
-                                    </div>
-                                </SkillBox>
-                                <SkillBox>
-                                    <h4>
-                                        <Database size={14} /> Database
-                                    </h4>
-                                    <div className="tags">
-                                        {['MySQL', 'PostgreSQL', 'Redis', 'MSSQL', 'MariaDB'].map(
-                                            (s) => (
-                                                <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
-                                                    {s}
-                                                </SkillTag>
-                                            ),
-                                        )}
-                                    </div>
-                                </SkillBox>
-                            </SkillGrid>
+                                    <Badge $variant="purple">KCI Accredited</Badge>
+                                </div>
+                                <p className="desc">
+                                    클라우드 소규모 인스턴스(AWS t2.micro) 환경에서 보안 솔루션
+                                    적용이 웹 서비스 성능에 미치는 영향을 실험 분석한 논문입니다.
+                                    DPI(Deep Packet Inspection)를 수행하는 Suricata 등 고부하 솔루션
+                                    적용 시 CPU 크레딧 고갈로 인한 가용성 저해 현상을 확인했습니다.
+                                </p>
+                                <div className="tech-stack-row">
+                                    <TechTag>Cloud Security</TechTag>
+                                    <TechTag>AWS</TechTag>
+                                    <TechTag>Performance Analysis</TechTag>
+                                </div>
+                                <a
+                                    href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003284473"
+                                    target="_blank" rel="noopener noreferrer"
+                                    className="link"
+                                >
+                                    <FileText size={14} /> View Paper (KCI)
+                                </a>
+                            </ProjectCard>
                         </SectionContent>
                     </Section>
 
@@ -970,7 +1058,7 @@ export default function AboutClientPage() {
                             onClick={() => toggleSection('awards')}
                             onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'awards')}
                         >
-                            <SectionTitle>Awards & Certs</SectionTitle>
+                            <SectionTitle>Awards & Certifications</SectionTitle>
                             <SectionToggle
                                 type="button"
                                 onClick={(e) => {
@@ -1141,7 +1229,7 @@ export default function AboutClientPage() {
                             onClick={() => toggleSection('others')}
                             onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'others')}
                         >
-                            <SectionTitle>Others</SectionTitle>
+                            <SectionTitle>Professional Activities</SectionTitle>
                             <SectionToggle
                                 type="button"
                                 onClick={(e) => {
@@ -1173,9 +1261,9 @@ export default function AboutClientPage() {
                                     <div className="text-col">
                                         <div className="main-text">메타코드 현직자 특강</div>
                                         <div className="sub-text">
-                                            &quot;Kubernetes 무중단 배포 실습 특강&quot; 진행
-                                            (2026.03)
+                                            Kubernetes 무중단 배포 실습 특강 (2026.03)
                                         </div>
+                                        <div className="sub-text">LLM·LangGraph 관련 기술 특강 (2026.11)</div>
                                     </div>
                                 </ListItem>
                                 <ListItem>
@@ -1193,6 +1281,17 @@ export default function AboutClientPage() {
                                         </div>
                                     </div>
                                 </ListItem>
+                                <SubsectionTitle>Community</SubsectionTitle>
+                                <ListItem>
+                                    <div className="text-col">
+                                        <div className="main-text">AWS Cloud Clubs at DGU</div>
+                                        <div className="sub-text">Core Team Member / DevRel (2025.07 - Present)</div>
+                                        <div className="sub-text">
+                                            초기 코어 멤버로 기술 공유 세션 운영 및 공식 웹사이트
+                                            기획·개발·배포
+                                        </div>
+                                    </div>
+                                </ListItem>
                                 <SubsectionTitle>Mentoring</SubsectionTitle>
                                 <ListItem>
                                     <div className="text-col">
@@ -1200,7 +1299,7 @@ export default function AboutClientPage() {
                                             코드잇 풀스택 스프린트 부트캠프 멘토
                                         </div>
                                         <div className="sub-text">
-                                            FullStack 9기, 13기, 14기, 15기 참여. 주간 GitHub 코드
+                                            2025.08 - Present · FullStack 9기, 13기, 14기, 15기 참여. 주간 GitHub 코드
                                             리뷰와 팀당 주 1시간 프로젝트 지도 및 기술 질문 응답
                                         </div>
                                         <div className="sub-text">
