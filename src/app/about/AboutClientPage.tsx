@@ -13,7 +13,6 @@ import {
     Terminal,
     Database,
     Server,
-    Download,
     Send,
     User,
     MessageSquare,
@@ -25,8 +24,6 @@ import {
 import { sendContactEmail } from '@/lib/email';
 
 const PROFILE_IMAGE_URL = (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '') + '/resume_profile.jpg';
-const RESUME_FILE_URL =
-    'https://drive.google.com/drive/folders/1ChbyHI3IdSSAuHq2r4VVI4KchmXO0urN?usp=sharing';
 
 const TOC_ITEMS = [
     { id: 'profile', text: 'Intro', level: 2 },
@@ -1284,10 +1281,6 @@ export default function AboutClientPage() {
                             </TocList>
                         </TocBox>
 
-                        <DownloadBtn href={RESUME_FILE_URL} target="_blank" rel="noreferrer">
-                            <Download size={16} /> Download Resume
-                        </DownloadBtn>
-
                         <ContactForm>
                             <div className="form-header">
                                 <MessageSquare size={16} />
@@ -1551,31 +1544,6 @@ const TocItem = styled.li<{ $active: boolean; $level: number }>`
         &:hover {
             color: var(--palette-3b82f6);
         }
-    }
-`;
-
-const DownloadBtn = styled.a`
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    width: 100%;
-    padding: 0.75rem;
-    background-color: #1e293b;
-    color: white;
-    font-size: 0.875rem;
-    font-weight: 600;
-    border-radius: 0.75rem;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-
-    &:hover {
-        background-color: #334155;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     }
 `;
 
