@@ -83,6 +83,29 @@ function rehypeAddImageBaseUrl() {
     };
 }
 
+function rehypeGroupPhotos() {
+    return (tree: Root) => {
+        visit(tree, 'element', (node: Element) => {
+            if (node.tagName !== 'p') return;
+
+            const photos = node.children.filter(
+                (child) => child.type !== 'text' || child.value.trim() !== '',
+            );
+            if (
+                photos.length < 2 ||
+                !photos.every((child) => child.type === 'element' && child.tagName === 'img')
+            )
+                return;
+
+            node.children = photos;
+            node.properties.className = ['photo-strip'];
+            node.properties.tabIndex = 0;
+            node.properties.role = 'region';
+            node.properties.ariaLabel = '사진 모음';
+        });
+    };
+}
+
 // 개별 포스트
 export async function getPostData(id: string): Promise<PostContentData | null> {
     const fileNames = fs.readdirSync(postsDirectory);
@@ -109,6 +132,7 @@ export async function getPostData(id: string): Promise<PostContentData | null> {
         .use(rehypeSlug)
         .use(rehypeAutolinkHeadings, { behavior: 'wrap' })
         .use(rehypeAddImageBaseUrl)
+        .use(rehypeGroupPhotos)
         .use(rehypeStringify)
         .process(matterResult.content);
 
