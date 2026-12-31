@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { FaReact, FaCloud, FaCoffee, FaPenNib } from 'react-icons/fa';
-import { Github, Linkedin, ChevronDown, Terminal, Camera, Menu, X } from 'lucide-react';
+import { Github, Linkedin, Terminal, Camera, Menu, X } from 'lucide-react';
 
 const mobileLinks = [
-    { href: '/about', label: 'Resume' },
-    { href: '/blog', label: 'View All Posts' },
+    { href: '/', label: 'Home' },
+    { href: '/blog', label: 'Blog' },
+    { href: '/about', label: 'About' },
 ];
 
 const categoryLinks = [
@@ -70,36 +71,44 @@ export default function Header() {
                     <span>CHANBEEN.COM</span>
                 </LogoLink>
 
-                <NavMenu>
-                    <NavItem href="/about">Resume</NavItem>
-
+                <NavMenu aria-label="주 메뉴">
+                    <NavItem href="/" aria-current={pathname === '/' ? 'page' : undefined}>
+                        Home
+                    </NavItem>
                     <DropdownWrapper>
-                        <span className="trigger">
-                            Posts <ChevronDown size={14} />
-                        </span>
-
-                        <DropdownContent>
+                        <NavItem
+                            href="/blog"
+                            aria-current={
+                                pathname === '/blog'
+                                    ? 'page'
+                                    : pathname.startsWith('/blog/')
+                                      ? 'location'
+                                      : undefined
+                            }
+                        >
+                            Blog
+                        </NavItem>
+                        <DropdownContent data-blog-categories>
                             <DropdownBox>
-                                <div className="label">Categories</div>
-                                <DropdownItem href="/blog/category/devops">
-                                    <FaCloud className="icon sky" /> <span>DevOps & Cloud</span>
-                                </DropdownItem>
-                                <DropdownItem href="/blog/category/backend">
-                                    <FaCoffee className="icon amber" /> <span>Backend & Java</span>
-                                </DropdownItem>
-                                <DropdownItem href="/blog/category/frontend">
-                                    <FaReact className="icon blue" /> <span>Frontend</span>
-                                </DropdownItem>
-                                <DropdownItem href="/blog/category/essay">
-                                    <FaPenNib className="icon slate" /> <span>Essay</span>
-                                </DropdownItem>
-                                <div className="divider"></div>
-                                <DropdownItem href="/blog" className="view-all">
-                                    View All Posts
-                                </DropdownItem>
+                                {categoryLinks.map(({ href, label, icon: Icon }) => (
+                                    <DropdownItem
+                                        key={href}
+                                        href={href}
+                                        aria-current={pathname === href ? 'page' : undefined}
+                                    >
+                                        <Icon className="icon" aria-hidden="true" />
+                                        <span>{label}</span>
+                                    </DropdownItem>
+                                ))}
                             </DropdownBox>
                         </DropdownContent>
                     </DropdownWrapper>
+                    <NavItem
+                        href="/about"
+                        aria-current={pathname === '/about' ? 'page' : undefined}
+                    >
+                        About
+                    </NavItem>
                 </NavMenu>
 
                 <SocialLinks>
@@ -113,9 +122,14 @@ export default function Header() {
                     >
                         <Linkedin size={18} />
                     </Link>
-                    <Link href="/photo" aria-label="Photo archive">
-                        <Camera size={18} />
-                    </Link>
+                    <GalleryLink
+                        href="/photo"
+                        aria-label="Gallery"
+                        aria-current={pathname === '/photo' ? 'page' : undefined}
+                    >
+                        <Camera size={18} aria-hidden="true" />
+                        <span aria-hidden="true">Gallery</span>
+                    </GalleryLink>
                 </SocialLinks>
                 <MobileMenuButton
                     ref={menuButtonRef}
@@ -125,7 +139,8 @@ export default function Header() {
                     aria-controls="mobile-navigation"
                     onClick={() => setMobileOpen((open) => !open)}
                 >
-                    {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+                    {mobileOpen ? <X size={17} /> : <Menu size={17} />}
+                    <span>{mobileOpen ? '닫기' : '메뉴'}</span>
                 </MobileMenuButton>
             </NavContainer>
             <MobileNavigation
@@ -185,10 +200,11 @@ export default function Header() {
 
 // 스타일 컴포넌트 목록
 const HeaderWrapper = styled.header`
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
+    height: 4rem;
+    /* Route layouts already reserve the space for the header. */
+    margin-bottom: -4rem;
     z-index: 50;
     background-color: var(--header-bg);
     backdrop-filter: blur(12px);
@@ -196,14 +212,15 @@ const HeaderWrapper = styled.header`
 `;
 
 const NavContainer = styled.div`
-    max-width: 1280px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 0 1.5rem;
     height: 4rem;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    @media (max-width: 480px) {
+    @media (max-width: 767px) {
+        grid-template-columns: 1fr auto;
         padding: 0 1rem;
     }
 `;
@@ -213,6 +230,7 @@ const LogoLink = styled(Link)`
     font-weight: 900;
     letter-spacing: -0.05em;
     display: flex;
+    justify-self: start;
     align-items: center;
     gap: 0.5rem;
     color: var(--palette-0f172a);
@@ -229,51 +247,72 @@ const LogoLink = styled(Link)`
 const NavMenu = styled.nav`
     display: none;
     @media (min-width: 768px) {
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         align-items: center;
-        gap: 2rem;
+        gap: 0.25rem;
+        padding: 0.2rem;
+        border: 1px solid var(--header-border);
+        border-radius: 999px;
+        background: var(--palette-f8fafc);
     }
 `;
 
 const NavItem = styled(Link)`
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--palette-475569);
-    text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    transition: color 0.2s;
-    &:hover {
+    justify-content: center;
+    min-height: 34px;
+    padding-inline: 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 650;
+    color: var(--palette-475569);
+
+    &:hover,
+    &:focus-visible {
         color: var(--palette-0f172a);
+        background: var(--palette-ffffff);
+    }
+
+    &[aria-current] {
+        color: var(--palette-0f172a);
+        background: var(--palette-ffffff);
+        box-shadow:
+            0 0 0 1px var(--header-border),
+            0 1px 3px #0001;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition:
+            background-color 160ms ease,
+            color 160ms ease;
     }
 `;
 
 const DropdownWrapper = styled.div`
     position: relative;
-    height: 4rem;
-    display: flex;
-    align-items: center;
-    cursor: pointer;
 
-    .trigger {
-        display: flex;
-        align-items: center;
-        gap: 0.25rem;
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: var(--palette-475569);
-        transition: color 0.2s;
+    > a {
+        width: 100%;
     }
 
-    &:hover .trigger {
-        color: var(--palette-0f172a);
-    }
-    &:hover > div {
-        /* Show Content */
+    &:has(a:focus-visible) > [data-blog-categories] {
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
         transform: translate(-50%, 0);
+        transition-delay: 0s;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &:hover > [data-blog-categories] {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+            transition-delay: 0s;
+        }
     }
 `;
 
@@ -281,15 +320,20 @@ const DropdownContent = styled.div`
     position: absolute;
     top: 100%;
     left: 50%;
-    transform: translate(-50%, 10px);
     width: 14rem;
-    padding-top: 0.5rem;
+    padding-top: 0.95rem;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.2s;
-    z-index: 50;
-`;
+    pointer-events: none;
+    transform: translate(-50%, -5px);
 
+    @media (prefers-reduced-motion: no-preference) {
+        transition:
+            opacity 180ms ease-out,
+            transform 180ms ease-out,
+            visibility 0s linear 180ms;
+    }
+`;
 const DropdownBox = styled.div`
     background: var(--palette-ffffff);
     border: 1px solid var(--palette-e2e8f0);
@@ -297,21 +341,6 @@ const DropdownBox = styled.div`
     box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
     overflow: hidden;
     padding: 0.25rem;
-
-    .label {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.625rem;
-        font-weight: 700;
-        color: var(--palette-94a3b8);
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-    }
-
-    .divider {
-        height: 1px;
-        background-color: var(--palette-f1f5f9);
-        margin: 0.25rem 0;
-    }
 `;
 
 const DropdownItem = styled(Link)`
@@ -329,20 +358,9 @@ const DropdownItem = styled(Link)`
     .icon {
         font-size: 1rem;
     }
-    .icon.sky {
-        color: var(--palette-0ea5e9);
-    }
-    .icon.amber {
-        color: var(--palette-b45309);
-    }
-    .icon.blue {
-        color: var(--palette-3b82f6);
-    }
-    .icon.slate {
-        color: var(--palette-94a3b8);
-    }
-
-    &:hover {
+    &:hover,
+    &:focus-visible,
+    &[aria-current] {
         background-color: var(--palette-f8fafc);
         color: var(--palette-2563eb);
     }
@@ -350,10 +368,9 @@ const DropdownItem = styled(Link)`
 
 const SocialLinks = styled.div`
     display: flex;
+    justify-self: end;
     gap: 1rem;
     align-items: center;
-    padding-left: 2rem;
-    border-left: 1px solid var(--palette-e2e8f0);
     height: 1.5rem;
     @media (max-width: 767px) {
         display: none;
@@ -364,8 +381,11 @@ const SocialLinks = styled.div`
     }
 
     a {
-        color: var(--palette-94a3b8);
+        color: var(--palette-64748b);
         transition: color 0.2s;
+        &[aria-current='page'] {
+            color: var(--palette-2563eb);
+        }
         &:hover {
             color: var(--palette-0f172a);
         }
@@ -379,13 +399,43 @@ const SocialLinks = styled.div`
     }
 `;
 
+const GalleryLink = styled(Link)`
+    position: relative;
+
+    span {
+        position: absolute;
+        top: calc(100% + 0.55rem);
+        left: 50%;
+        translate: -50% 0;
+        padding: 0.2rem 0.45rem;
+        border: 1px solid var(--header-border);
+        border-radius: 0.3rem;
+        background: var(--palette-ffffff);
+        color: var(--palette-0f172a);
+        font-size: 0.7rem;
+        font-weight: 600;
+        white-space: nowrap;
+        pointer-events: none;
+        visibility: hidden;
+    }
+
+    &:hover span,
+    &:focus-visible span {
+        visibility: visible;
+    }
+`;
 const MobileMenuButton = styled.button`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 0.75rem;
+    gap: 0.4rem;
+    height: 40px;
+    padding-inline: 0.7rem;
+    border: 1px solid var(--header-border);
+    border-radius: 999px;
+    background: var(--palette-f8fafc);
+    font-size: 0.8125rem;
+    font-weight: 650;
     color: var(--palette-0f172a);
     cursor: pointer;
 

@@ -11,7 +11,7 @@ export default function Footer() {
                 <Link href="https://linkedin.com/in/chanbeen">LinkedIn</Link>
                 <Link href="mailto:contact@chanbeen.com">Email</Link>
             </div>
-            &copy; {new Date().getFullYear()} Chan Been Kim. All rights reserved.
+            &copy; {new Date().getFullYear()} Chanbeen Kim. All rights reserved.
         </FooterWrapper>
     );
 }

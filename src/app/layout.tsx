@@ -8,6 +8,7 @@ import { themeInitScript } from '@/lib/theme-script';
 import Footer from '@/components/footer';
 import StyledComponentsRegistry from '@/lib/registry';
 import Script from 'next/script';
+import { blogShareCoverUrl } from '@/lib/post-display';
 
 const inter = Inter({ subsets: ['latin'] });
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
         siteName: '찬빈.com',
         images: [
             {
-                url: 'https://chanbeen.com/blog_shared_cover.png',
+                url: blogShareCoverUrl,
                 width: 1200,
                 height: 630,
                 alt: '찬빈.com 블로그 커버',
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
         card: 'summary_large_image',
         title: '찬빈.com | 김찬빈 기술 블로그',
         description: '기술과 경험을 함께 공유하는 엔지니어의 공간.',
-        images: ['https://chanbeen.com/blog_shared_cover.png'],
+        images: [blogShareCoverUrl],
     },
 };
 

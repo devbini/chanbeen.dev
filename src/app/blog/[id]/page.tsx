@@ -1,6 +1,10 @@
 import { notFound } from 'next/navigation';
 import { getPostData, PostContentData } from '@/lib/posts';
+import { blogShareCoverUrl, getPostThumbnail } from '@/lib/post-display';
 import ClientPage from './ClientPage';
+import { unified } from 'unified';
+import rehypeParse from 'rehype-parse';
+import { visit } from 'unist-util-visit';
 
 export async function generateStaticParams() {
     const fs = require('fs');
@@ -25,6 +29,11 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
         notFound();
     }
 
+    const shareImage = new URL(
+        getPostThumbnail(postData.thumbnail) ?? blogShareCoverUrl,
+        'https://chanbeen.com',
+    ).href;
+
     return {
         title: `${postData.title} | 찬빈.com`,
         description: `[찬빈.com] ${postData.excerpt}`,
@@ -33,7 +42,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
             description: `[찬빈.com] ${postData.excerpt}`,
             images: [
                 {
-                    url: process.env.NEXT_PUBLIC_IMAGE_BASE_URL + postData.thumbnail!,
+                    url: shareImage,
                     width: 1200,
                     height: 630,
                     alt: postData.title,
@@ -46,7 +55,7 @@ export async function generateMetadata({ params }: { params: { id: string } }) {
             card: 'summary_large_image',
             title: postData.title,
             description: `[찬빈.com] ${postData.excerpt}`,
-            images: [process.env.NEXT_PUBLIC_IMAGE_BASE_URL + postData.thumbnail!],
+            images: [shareImage],
         },
     };
 }
@@ -60,24 +69,17 @@ export default async function BlogPostPage({ params }: { params: { id: string } 
 
     const headings: { id: string; text: string; level: number }[] = [];
 
-    const contentWithIds = postData.contentHtml.replace(
-        /<h([2-3])([^>]*)>(.*?)<\/h\1>/g,
-        (match, level, attrs, innerText) => {
-            const cleanText = innerText.replace(/<[^>]*>/g, '');
-            const id = cleanText
-                .toLowerCase()
-                .replace(/\s+/g, '-')
-                .replace(/[^a-z0-9\-ㄱ-ㅎ가-힣]/gi, '');
+    const tree = unified().use(rehypeParse, { fragment: true }).parse(postData.contentHtml);
+    visit(tree, 'element', (node) => {
+        const id = node.properties.id;
+        if ((node.tagName !== 'h2' && node.tagName !== 'h3') || typeof id !== 'string') return;
 
-            headings.push({
-                id,
-                text: cleanText,
-                level: Number(level),
-            });
+        const text: string[] = [];
+        visit(node, 'text', (child) => {
+            text.push(child.value);
+        });
+        headings.push({ id, text: text.join(''), level: Number(node.tagName[1]) });
+    });
 
-            return `<h${level} id="${id}"${attrs}>${innerText}</h${level}>`;
-        },
-    );
-
-    return <ClientPage postData={postData} contentWithIds={contentWithIds} headings={headings} />;
+    return <ClientPage postData={postData} headings={headings} />;
 }

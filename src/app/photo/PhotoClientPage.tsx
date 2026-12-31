@@ -450,42 +450,51 @@ export default function PhotoClientPage() {
                 >
                     <div
                         ref={fullscreenRef}
-                        className={`${styles.detailViewport} min-h-screen px-5 py-5 md:px-12 md:py-10`}
+                        className={`${styles.detailViewport} min-h-screen px-5 py-4 md:px-24 md:py-6`}
                     >
-                        <p className={styles.detailCaption}>
-                            {activeFilter === 'ALL' ? 'ARCHIVE' : activeFilter}
-                            <span>
-                                {String(selectedIndex + 1).padStart(2, '0')} /{' '}
-                                {visiblePhotos.length}
-                            </span>
-                        </p>
-                        {fullscreenSupported && (
-                            <button
-                                type="button"
-                                onClick={toggleFullscreen}
-                                className={`${styles.iconButton} fixed right-[4.5rem] top-5 z-20 grid md:right-24 md:top-10`}
-                                aria-label={isFullscreen ? '전체화면 종료' : '전체화면으로 보기'}
-                                title={isFullscreen ? '전체화면 종료' : '전체화면으로 보기'}
-                                aria-pressed={isFullscreen}
-                            >
-                                {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
-                            </button>
-                        )}
+                        <header className={styles.detailHeader}>
+                            <p className={styles.detailCaption}>
+                                {activeFilter === 'ALL' ? 'ARCHIVE' : activeFilter}
+                                <span>
+                                    {String(selectedIndex + 1).padStart(2, '0')} /{' '}
+                                    {visiblePhotos.length}
+                                </span>
+                            </p>
+                            <div className={styles.detailActions}>
+                                {fullscreenSupported && (
+                                    <button
+                                        type="button"
+                                        onClick={toggleFullscreen}
+                                        className={`${styles.iconButton} grid`}
+                                        aria-label={
+                                            isFullscreen ? '전체화면 종료' : '전체화면으로 보기'
+                                        }
+                                        title={isFullscreen ? '전체화면 종료' : '전체화면으로 보기'}
+                                        aria-pressed={isFullscreen}
+                                    >
+                                        {isFullscreen ? (
+                                            <Minimize size={18} />
+                                        ) : (
+                                            <Maximize size={18} />
+                                        )}
+                                    </button>
+                                )}
+                                <button
+                                    ref={closeButtonRef}
+                                    type="button"
+                                    onClick={() => setSelectedIndex(null)}
+                                    className={`${styles.iconButton} grid`}
+                                    aria-label="Close detail view"
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
+                        </header>
                         {fullscreenError && (
                             <p role="status" className={styles.fullscreenError}>
                                 {fullscreenError}
                             </p>
                         )}
-                        <button
-                            ref={closeButtonRef}
-                            type="button"
-                            onClick={() => setSelectedIndex(null)}
-                            className={`${styles.iconButton} fixed right-5 top-5 z-20 grid md:right-10 md:top-10`}
-                            aria-label="Close detail view"
-                        >
-                            <X size={18} />
-                        </button>
-
                         <button
                             type="button"
                             onClick={() => moveSelection(-1)}
@@ -504,7 +513,12 @@ export default function PhotoClientPage() {
                         </button>
 
                         <motion.article
-                            className="mx-auto max-w-[1500px]"
+                            className={styles.detailArticle}
+                            style={
+                                {
+                                    '--detail-ratio': getAspectRatioStyle(selectedPhoto),
+                                } as CSSProperties
+                            }
                             initial={reduceMotion ? false : { opacity: 0, scale: 0.97, y: 16 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             transition={{
@@ -513,7 +527,7 @@ export default function PhotoClientPage() {
                             }}
                         >
                             <motion.div
-                                className="grid min-h-[64vh] touch-pan-y place-items-center"
+                                className="grid touch-pan-y place-items-center"
                                 drag="x"
                                 dragConstraints={{ left: 0, right: 0 }}
                                 dragElastic={0.18}
@@ -553,7 +567,7 @@ export default function PhotoClientPage() {
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={`${selectedPhoto.id}-meta`}
-                                    className="mx-auto grid max-w-6xl gap-6 py-6 md:grid-cols-[0.8fr_1.2fr] md:py-8"
+                                    className={styles.detailMetadata}
                                     initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0 }}
@@ -811,7 +825,7 @@ function FrameVisual({
                     style={large ? { opacity: isImageLoaded ? 1 : 0 } : undefined}
                     className={
                         large
-                            ? `block max-h-[78vh] max-w-full object-contain ${styles.detailImage} ${styles.detailOriginal}`
+                            ? `block object-contain ${styles.detailImage} ${styles.detailOriginal}`
                             : 'relative block h-full w-full object-cover'
                     }
                 />
@@ -822,7 +836,7 @@ function FrameVisual({
     return (
         <div
             className={`${styles.imagePlaceholder} relative grid h-full w-full place-items-center overflow-hidden ${
-                large ? 'aspect-[16/9] max-h-[72vh] w-full max-w-[1300px]' : ''
+                large ? styles.detailPlaceholder : ''
             }`}
         >
             <div className="relative z-10 text-center" style={{ fontFamily: 'var(--ui-font)' }}>
@@ -843,13 +857,12 @@ function TechnicalSheet({ photo }: { photo: PhotoItem }) {
         ['Aperture', photo.metadata.aperture],
         ['Focal Length', photo.metadata.focalLength],
         ['Shutter', photo.metadata.shutterSpeed],
-        ['Date', photo.takenAt],
     ];
 
     return (
         <div className={styles.technicalSheet}>
-            <p className={`${styles.eyebrow} mb-7`}>Technical Spec</p>
-            <dl className="space-y-4">
+            <p className={styles.eyebrow}>Technical Spec</p>
+            <dl className={styles.specGrid}>
                 {rows.map(([label, value]) => (
                     <div key={label} className={styles.specRow}>
                         <dt>{label}</dt>
