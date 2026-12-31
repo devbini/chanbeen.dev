@@ -250,3 +250,68 @@ html.dark {
         transition: none;
     }
 }
+
+/* Shared layout for the blog and profile pages. */
+.editorial-page {
+    --editorial-bg: #faf9f7;
+    --editorial-surface: #fff;
+    --editorial-ink: #242522;
+    --editorial-muted: #535e6d;
+    --editorial-accent: #304765;
+    --editorial-line: #dedfe0;
+    --editorial-tint: #ecf0f5;
+    --editorial-dot: rgb(71 85 105 / 19%);
+    --editorial-width: min(calc(100% - 80px), 1120px);
+    min-height: 100vh;
+    padding-top: 4rem;
+    background: var(--editorial-bg);
+    color: var(--editorial-ink);
+    font-family:
+        Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+}
+
+.dark .editorial-page {
+    --editorial-bg: #191b1f;
+    --editorial-surface: #22252b;
+    --editorial-ink: #f3f0e8;
+    --editorial-muted: #b8c0cc;
+    --editorial-accent: #c4d6ee;
+    --editorial-line: #3a414c;
+    --editorial-tint: #272f3c;
+    --editorial-dot: rgb(173 191 216 / 22%);
+}
+
+.editorial-masthead {
+    position: relative;
+    isolation: isolate;
+    width: var(--editorial-width);
+    margin-inline: auto;
+    border-bottom: 1px solid var(--editorial-line);
+}
+
+.editorial-masthead::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(circle, var(--editorial-dot) 0.8px, transparent 1px) 0 0 / 16px 16px;
+    mask-image: radial-gradient(ellipse at 70% 37%, #000 0%, #0009 35%, transparent 72%);
+    pointer-events: none;
+    content: '';
+}
+
+.editorial-page :is(a, button, summary):focus-visible {
+    outline: 2px solid var(--editorial-accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html:has(.blog-article) {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (max-width: 700px) {
+    .editorial-page {
+        --editorial-width: calc(100% - 40px);
+    }
+}

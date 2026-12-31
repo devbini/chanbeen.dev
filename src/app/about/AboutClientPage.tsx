@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from 'react';
 import styled, { css } from 'styled-components';
 import Image from 'next/image';
+import { profileImages } from '@/lib/profile-images';
+import Link from 'next/link';
 import {
     Mail,
     Github,
@@ -13,10 +15,8 @@ import {
     Terminal,
     Database,
     Server,
-    Download,
     Send,
     User,
-    MessageSquare,
     Award,
     FileText,
     Plus,
@@ -24,37 +24,138 @@ import {
 } from 'lucide-react';
 import { sendContactEmail } from '@/lib/email';
 
-const PROFILE_IMAGE_URL = (process.env.NEXT_PUBLIC_IMAGE_BASE_URL || '') + '/resume_profile.jpg';
-const RESUME_FILE_URL =
-    'https://drive.google.com/drive/folders/1ChbyHI3IdSSAuHq2r4VVI4KchmXO0urN?usp=sharing';
-
 const TOC_ITEMS = [
     { id: 'profile', text: 'Intro', level: 2 },
     { id: 'experience', text: 'Work Experience', level: 2 },
-    { id: 'contribution', text: 'Open Source', level: 2 },
-    { id: 'paper', text: 'Paper', level: 2 },
-    { id: 'projects', text: 'Side Projects & Collaborations', level: 2 },
     { id: 'skills', text: 'Technical Skills', level: 2 },
+    { id: 'contribution', text: 'Open Source', level: 2 },
+    { id: 'projects', text: 'Side Projects & Collaborations', level: 2 },
+    { id: 'paper', text: 'Research & Publications', level: 2 },
     { id: 'education', text: 'Education', level: 2 },
-    { id: 'awards', text: 'Awards & Certs', level: 2 },
-    { id: 'others', text: 'Others', level: 2 },
+    { id: 'awards', text: 'Awards & Certifications', level: 2 },
+    { id: 'others', text: 'Professional Activities', level: 2 },
+    { id: 'contact', text: 'Contact', level: 2 },
 ];
 
 const MAIN_SKILLS = new Set([
+    'AWS',
+    'Azure',
+    'Linux',
+    'Docker',
+    'Kubernetes',
+    'Jenkins',
+    'GitLab',
+    'GitOps',
+    'Argo CD',
+    'Terraform',
+    'Ansible',
+    'Grafana',
+    'Prometheus',
     'Java',
     'Spring Boot',
     'Kotlin',
-    'JPA',
-    'AWS',
-    'Azure',
-    'Docker',
-    'Jenkins',
-    'MySQL',
-    'Redis',
     'React',
     'Next.js',
-    'TypeScript',
+    'MySQL',
+    'Redis',
 ]);
+
+type ActivityDetail = { text: string; date?: string };
+type Activity = { title: string; date?: string; details: ActivityDetail[] };
+
+const activities: { category: string; entries: Activity[] }[] = [
+    {
+        category: 'Speaking',
+        entries: [
+            {
+                title: 'TEO Conf 연사',
+                date: '2025.12',
+                details: [{ text: '"유명한 기술이 정답인가?" 발표' }],
+            },
+            {
+                title: '메타코드 현직자 특강',
+                details: [
+                    { text: 'Kubernetes 무중단 배포 실습 특강', date: '2026.03' },
+                    { text: 'LLM·LangGraph 관련 기술 특강', date: '2026.11' },
+                ],
+            },
+            {
+                title: 'AWS Cloud Clubs 실습 세션 발표',
+                details: [
+                    {
+                        text: 'k6 탐색적 부하 테스트와 SLI 측정, CloudWatch 및 SNS 알림 실습 진행',
+                        date: '2025.07',
+                    },
+                    {
+                        text: 'Chaos Engineering 개념 소개와 CloudFormation 및 AWS FIS 기반 EC2 장애 주입 실습 진행 (실습 계정 환경)',
+                        date: '2026.02',
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        category: 'Community',
+        entries: [
+            {
+                title: 'AWS Cloud Clubs at DGU',
+                date: '2025.07 – 2026.05',
+                details: [
+                    { text: 'Core Team Member / DevRel' },
+                    {
+                        text: '초기 코어 멤버로 기술 공유 세션 운영 및 공식 웹사이트 기획·개발·배포',
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        category: 'Mentoring',
+        entries: [
+            {
+                title: '코드잇 풀스택 스프린트 부트캠프 멘토',
+                date: '2025.08 – Present',
+                details: [
+                    {
+                        text: 'FullStack 9기, 13기, 14기, 15기 참여. 주간 GitHub 코드 리뷰와 팀당 주 1시간 프로젝트 지도 및 기술 질문 응답',
+                    },
+                    {
+                        text: '자동화 테스트와 일정 관리 방법을 지도하고, 프로젝트 마지막 주를 QA와 테스트에 집중하도록 도운 사례 보유',
+                    },
+                ],
+            },
+            {
+                title: '코드잇 커리어 모의면접 멘토링 모의면접관',
+                details: [
+                    {
+                        text: 'FullStack 10기·13기 참여, 지원자 대상 실전형 모의면접 및 피드백 진행',
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        category: 'Additional Experience',
+        entries: [
+            {
+                title: 'C++ 기반 IoT 미들웨어 개발',
+                details: [{ text: '센서 연동과 데이터 처리 파이프라인 구현 경험' }],
+            },
+            {
+                title: 'Unity / Unreal / Photon 개발 경험',
+                details: [{ text: '모바일 게임, VR/AR, 멀티플레이 기능 개발 경험' }],
+            },
+            {
+                title: '사내 YouTube 채널 운영',
+                details: [
+                    {
+                        text: '기획, 촬영, After Effects 편집, Photoshop 기반 업로드 운영까지 전 과정 수행',
+                    },
+                ],
+            },
+        ],
+    },
+];
 
 export default function AboutClientPage() {
     const [activeId, setActiveId] = useState<string>('');
@@ -79,13 +180,7 @@ export default function AboutClientPage() {
 
     const toggleSection = (
         section:
-            | 'contribution'
-            | 'paper'
-            | 'projects'
-            | 'skills'
-            | 'education'
-            | 'awards'
-            | 'others',
+            'contribution' | 'paper' | 'projects' | 'skills' | 'education' | 'awards' | 'others',
     ) => {
         setCollapsedSections((prev) => ({
             ...prev,
@@ -96,15 +191,9 @@ export default function AboutClientPage() {
     const handleSectionHeaderKeyDown = (
         e: React.KeyboardEvent<HTMLDivElement>,
         section:
-            | 'contribution'
-            | 'paper'
-            | 'projects'
-            | 'skills'
-            | 'education'
-            | 'awards'
-            | 'others',
+            'contribution' | 'paper' | 'projects' | 'skills' | 'education' | 'awards' | 'others',
     ) => {
-        if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
             e.preventDefault();
             toggleSection(section);
         }
@@ -119,7 +208,8 @@ export default function AboutClientPage() {
             }
         };
 
-        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
@@ -181,41 +271,73 @@ export default function AboutClientPage() {
         }
     };
 
-    return (
-        <PageContainer>
-            <ProgressBar style={{ width: `${scrollProgress}%` }} />
+    const contents = (
+        <TocList>
+            {TOC_ITEMS.map((item) => (
+                <TocItem key={item.id} $active={activeId === item.id}>
+                    <a
+                        href={`#${item.id}`}
+                        aria-current={activeId === item.id ? 'location' : undefined}
+                    >
+                        {item.text}
+                    </a>
+                </TocItem>
+            ))}
+        </TocList>
+    );
 
-            <HeroSection>
-                <HeroOverlay />
+    return (
+        <PageContainer className="editorial-page">
+            <ProgressBar aria-hidden="true" style={{ width: `${scrollProgress}%` }} />
+
+            <HeroSection className="editorial-masthead">
                 <HeroContent>
-                    <MetaInfo>
-                        <span className="job-title">
-                            <Terminal size={14} /> Full-Stack Engineer | DevOps | Cloud
-                            Infrastructure
-                        </span>
-                        <div className="social-links">
-                            <a href="https://github.com/devbini" target="_blank">
-                                <Github size={16} /> GitHub
-                            </a>
-                            <a href="https://www.linkedin.com/in/chanbeen" target="_blank">
-                                <Linkedin size={16} /> LinkedIn
-                            </a>
-                            <a href="mailto:contact@chanbeen.com">
-                                <Mail size={16} /> Email
-                            </a>
-                        </div>
-                    </MetaInfo>
-                    <HeroTitle>
-                        김찬빈 <span className="eng">Chanbeen Kim</span>
-                    </HeroTitle>
+                    <Role>
+                        <Terminal size={14} aria-hidden="true" />
+                        <span>DevOps &amp; Full-Stack Engineer</span>
+                        <span className="experience">7 years</span>
+                    </Role>
+                    <HeroTitle>Chanbeen Kim</HeroTitle>
                     <p className="hero-desc">
-                        서비스 구조를 이해하고, 코드와 인프라를 함께 개선해 온 엔지니어
-                        <br />
-                        도움이 되는 서비스를 만들기 위해, 기능을 넘어 구조와 운영까지 개선합니다.
+                        소프트웨어 개발 경험을 바탕으로 클라우드 인프라를 설계하고, 배포부터
+                        관측성까지 서비스 운영에 필요한 환경을 구축합니다.
                     </p>
+                    <ProfileLinks>
+                        <a href="#contact" className="contact-link">
+                            <Mail size={16} aria-hidden="true" /> Contact
+                        </a>
+                        <a
+                            href="https://github.com/devbini"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <Github size={16} aria-hidden="true" /> GitHub
+                        </a>
+                        <a
+                            href="https://www.linkedin.com/in/chanbeen"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <Linkedin size={16} aria-hidden="true" /> LinkedIn
+                        </a>
+                    </ProfileLinks>
                 </HeroContent>
+                <ProfilePhoto>
+                    <Image
+                        src={profileImages.about}
+                        alt="김찬빈 프로필"
+                        width={700}
+                        height={900}
+                        sizes="(max-width: 610px) 128px, (max-width: 952px) 21vw, 200px"
+                        priority
+                    />
+                </ProfilePhoto>
             </HeroSection>
 
+            <MobileContents>
+                <summary>Contents</summary>
+                {contents}
+            </MobileContents>
             <ContentGrid>
                 <ResumeContent>
                     {/* Intro */}
@@ -223,36 +345,25 @@ export default function AboutClientPage() {
                         <SectionTitle>Intro</SectionTitle>
                         <IntroBox>
                             <div className="text">
-                                <p className="headline">
-                                    <strong>
-                                        코드와 인프라를 함께 보며 문제를 구조적으로 풀어온 엔지니어
-                                        김찬빈입니다.
-                                    </strong>
-                                </p>
                                 <p>
-                                    기능 구현만으로 끝내지 않고, 성능 병목이 있으면 데이터 처리
-                                    구조를 다시 보고, 운영 비용과 배포 흐름이 비효율적이면 인프라와
-                                    자동화까지 함께 손봤습니다. 대표적으로{' '}
+                                    7년 이상의 소프트웨어 엔지니어링 경험을 바탕으로 애플리케이션
+                                    개발부터 데이터 처리 최적화, 클라우드 인프라 구축, 배포 자동화와
+                                    서비스 운영까지 경험해 왔습니다.{' '}
                                     <Highlight>100만 건 처리 시간을 5분에서 10초로 단축</Highlight>
-                                    하며 제품 사용성을 실제로 개선한 경험이 있습니다.
+                                    하는 등 시스템의 병목을 분석하고 구조를 개선해 왔습니다.
                                 </p>
                                 <p>
-                                    실시간 처리, 웹 기반 협업 기능, 온프레미스 배포 자동화처럼
-                                    코드와 운영이 맞물리는 영역을 꾸준히 맡아왔고,{' '}
-                                    <Highlight>사람의 손이 덜 타는 자동화된 플랫폼</Highlight>을
-                                    만드는 일에 특히 관심이 있습니다. 지금은 그 경험을 바탕으로
-                                    코드, 데이터, 인프라를 함께 보는 DevOps·Cloud 엔지니어링으로 더
-                                    깊게 확장하고 있습니다.
+                                    Kubernetes 기반 GitOps, IaC, CI/CD 및 관측성 환경을 구축하며
+                                    개발과 운영을 연결해 왔습니다. 온프레미스와 클라우드 환경에서의
+                                    경험을 바탕으로{' '}
+                                    <Highlight>안정적이고 반복 가능한 운영 환경</Highlight>을
+                                    만들고, 개발자가 서비스 개발에 집중할 수 있는 자동화와 신뢰성
+                                    향상에 집중하고 있습니다.
                                 </p>
-                            </div>
-                            <div className="profile-img">
-                                <Image
-                                    src={PROFILE_IMAGE_URL}
-                                    alt="Chanbeen Kim"
-                                    width={140}
-                                    height={140}
-                                    style={{ objectFit: 'cover', borderRadius: '1rem' }}
-                                />
+                                <p className="hobby">
+                                    쉬는 날에는 풍경과 여행에서 만난 장면을 사진으로 남깁니다.{' '}
+                                    <Link href="/photo">사진 아카이브</Link>
+                                </p>
                             </div>
                         </IntroBox>
                     </Section>
@@ -261,34 +372,56 @@ export default function AboutClientPage() {
                     <Section id="experience">
                         <SectionTitle>Work Experience</SectionTitle>
                         <Timeline>
+                            {/* 2027년 1월 입사 이후 공개 기준 */}
                             <TimelineItem>
                                 <div className="date-col">
-                                    <span className="period">2025.04 - Present</span>
+                                    <span className="period">2027.01 - Present</span>
+                                </div>
+                                <div className="content-col">
+                                    <h3 className="company">GS네오텍 (GS Neotek)</h3>
+                                    <p className="role">사원 (AI DevOps Engineer)</p>
+                                    <ul className="details">
+                                        <li>AI 솔루션 DevOps 담당</li>
+                                    </ul>
+                                </div>
+                            </TimelineItem>
+                            <TimelineItem>
+                                <div className="date-col">
+                                    <span className="period">2025.04 - 2026.12</span>
                                 </div>
                                 <div className="content-col">
                                     <h3 className="company">(주)웨어밸리 (WareValley)</h3>
                                     <p className="role">
-                                        기술연구소 시트러스팀 / 선임 연구원 (Full Stack)
+                                        기술연구소 시트러스팀 / 선임 연구원 (Full Stack & DevOps)
                                     </p>
                                     <p className="desc">
-                                        데이터베이스 보안 및 성능 관리 솔루션을 제공하는 B2B SaaS
-                                        기업
+                                        데이터베이스 보안 및 성능 관리 솔루션을 제공하는
+                                        엔터프라이즈 소프트웨어 기업
                                     </p>
                                     <p className="role">DevOps & Infra</p>
                                     <ul className="details">
                                         <li>
                                             <strong>
-                                                개발과 QA가 제품을 같은 조건에서 확인할 수 있도록
-                                                k3s 기반 내부 컨테이너 환경 신규 구축
+                                                외부망에서 개발과 QA를 위한 k3s 기반 컨테이너 환경
+                                                신규 구축
                                             </strong>
                                         </li>
                                         <li>
-                                            Jenkins 빌드와 GitLab Container Registry 이미지 저장,
-                                            manifest 갱신과 Argo CD Sync를 연결한 GitOps 배포 자동화
+                                            Jenkins·Kaniko 기반 이미지 빌드와 GitLab Container
+                                            Registry, 매니페스트 갱신 및 Argo CD Sync를 연결한
+                                            GitOps 배포 자동화
                                         </li>
                                         <li>
                                             Ansible로 서버 초기 설정과 운영 도구 설치 표준화,
                                             Terraform으로 GitLab 계정, 그룹, Webhook 관리 코드화
+                                        </li>
+                                        <li>
+                                            Grafana·Loki·Tempo·Prometheus·Alloy 기반 통합 관측성
+                                            환경 구축 및 로그·메트릭·트레이스 수집 구성
+                                        </li>
+                                        <li>
+                                            GitLab·Jenkins·Container Registry 등 사내 개발 인프라
+                                            운영, 릴리즈 노트 자동화 및 Kubernetes 리소스 문제 분석
                                         </li>
                                     </ul>
                                     <p className="role">Product Development</p>
@@ -299,7 +432,7 @@ export default function AboutClientPage() {
                                         </li>
                                         <li>
                                             VisualVM으로 Excel 업로드 병목을 분석하고 DOM 파싱을 SAX
-                                            스트리밍 방식으로 전환해 메모리 사용량
+                                            스트리밍 방식으로 전환해 메모리 사용량{' '}
                                             <strong>15GB → 4GB</strong>로 감소
                                         </li>
                                         <li>
@@ -313,7 +446,7 @@ export default function AboutClientPage() {
                                             추가, VisualVM 기반 메모리 누수 확인 및 수정
                                         </li>
                                         <li>
-                                            웹 기반 SSH/TELNET/RDP 터미널, 실시간 채팅, 코웤 에디터
+                                            웹 기반 SSH/TELNET/RDP 터미널, 실시간 채팅, 협업 에디터
                                             등 웹 기반 엔터프라이즈 기능 확장
                                         </li>
                                     </ul>
@@ -346,7 +479,7 @@ export default function AboutClientPage() {
                                             Security·JWT 기반 인증 로직 구현
                                         </li>
                                         <li>
-                                            500만 건 이상 누적 계측 데이터의 집계 쿼리를
+                                            500만 건 이상 누적 계측 데이터의 집계 쿼리를{' '}
                                             <strong>45.9초 → 0.03초</strong>로 개선. 서브쿼리를 LEFT
                                             JOIN으로 전환하고 복합 인덱스를 적용한 뒤, 집계 로직
                                             분리와 범위 파티셔닝으로 추가 최적화
@@ -368,6 +501,178 @@ export default function AboutClientPage() {
                                 </div>
                             </TimelineItem>
                         </Timeline>
+                    </Section>
+
+                    {/* Skills */}
+                    <Section id="skills">
+                        <SectionHeader
+                            $clickable
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => toggleSection('skills')}
+                            onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'skills')}
+                        >
+                            <SectionTitle>Technical Skills</SectionTitle>
+                            <SectionToggle
+                                type="button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleSection('skills');
+                                }}
+                                aria-expanded={!collapsedSections.skills}
+                                aria-controls="skills-content"
+                            >
+                                {collapsedSections.skills ? (
+                                    <Plus size={14} />
+                                ) : (
+                                    <Minus size={14} />
+                                )}
+                            </SectionToggle>
+                        </SectionHeader>
+                        <SectionContent id="skills-content" $collapsed={collapsedSections.skills}>
+                            <SkillGrid>
+                                <SkillGroup>
+                                    <h4>
+                                        <Terminal size={14} /> Cloud & Infrastructure
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'AWS',
+                                            'Azure',
+                                            'Linux',
+                                            'Terraform',
+                                            'Ansible',
+                                            'Nginx',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillGroup>
+                                <SkillGroup>
+                                    <h4>
+                                        <Terminal size={14} /> Container & Orchestration
+                                    </h4>
+                                    <div className="tags">
+                                        {['Kubernetes', 'k3s', 'k3d', 'Docker'].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillGroup>
+                                <SkillGroup>
+                                    <h4>
+                                        <GitPullRequest size={14} /> CI/CD & GitOps
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'Jenkins',
+                                            'Argo CD',
+                                            'GitLab',
+                                            'GitHub',
+                                            'GitOps',
+                                            'Kaniko',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillGroup>
+                                <SkillGroup>
+                                    <h4>
+                                        <Server size={14} /> Observability & Reliability
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'Grafana',
+                                            'Prometheus',
+                                            'Loki',
+                                            'Tempo',
+                                            'Alloy',
+                                            'CloudWatch',
+                                            'k6',
+                                            'JMeter',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillGroup>
+                                <SkillGroup>
+                                    <h4>
+                                        <Code2 size={14} /> AI & Automation
+                                    </h4>
+                                    <div className="tags">
+                                        {['Ollama', 'LLM Integration', 'Harness Engineering'].map(
+                                            (s) => (
+                                                <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                    {s}
+                                                </SkillTag>
+                                            ),
+                                        )}
+                                    </div>
+                                </SkillGroup>
+                                <SkillGroup>
+                                    <h4>
+                                        <Server size={14} /> Backend Engineering
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'Java',
+                                            'Spring Boot',
+                                            'Kotlin',
+                                            'JPA',
+                                            'Node.js',
+                                            'Go',
+                                            'WebSocket',
+                                            'MQTT',
+                                            'SSE',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillGroup>
+                                <SkillGroup>
+                                    <h4>
+                                        <Code2 size={14} /> Frontend Engineering
+                                    </h4>
+                                    <div className="tags">
+                                        {[
+                                            'React',
+                                            'Next.js',
+                                            'TypeScript',
+                                            'HTML/CSS',
+                                            'Chart.js',
+                                            'Three.js',
+                                        ].map((s) => (
+                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                {s}
+                                            </SkillTag>
+                                        ))}
+                                    </div>
+                                </SkillGroup>
+                                <SkillGroup>
+                                    <h4>
+                                        <Database size={14} /> Data & Storage
+                                    </h4>
+                                    <div className="tags">
+                                        {['MySQL', 'PostgreSQL', 'Redis', 'MSSQL', 'MariaDB'].map(
+                                            (s) => (
+                                                <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
+                                                    {s}
+                                                </SkillTag>
+                                            ),
+                                        )}
+                                    </div>
+                                </SkillGroup>
+                            </SkillGrid>
+                        </SectionContent>
                     </Section>
 
                     {/* Open Source */}
@@ -401,13 +706,13 @@ export default function AboutClientPage() {
                             $collapsed={collapsedSections.contribution}
                         >
                             {/* ArgoCD */}
-                            <ProjectCard>
-                                <div className="card-header">
+                            <ProjectEntry>
+                                <div className="entry-header">
                                     <div>
                                         <h3>ArgoCD (Kubernetes GitOps)</h3>
                                         <p className="sub">Contributor (Pull Request #25906)</p>
                                     </div>
-                                    <Badge $variant="purple">Open PR</Badge>
+                                    <Badge $variant="purple">Pull Request</Badge>
                                 </div>
                                 <p className="desc">
                                     ArgoCD CLI로 클러스터 추가 시, 번들링된 내부 Redis 대신{' '}
@@ -423,28 +728,29 @@ export default function AboutClientPage() {
                                 <a
                                     href="https://github.com/argoproj/argo-cd/pull/25906"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                     className="link"
                                 >
                                     <GitPullRequest size={14} /> View Pull Request
                                 </a>
-                            </ProjectCard>
+                            </ProjectEntry>
 
                             {/* Lettuce */}
-                            <ProjectCard>
-                                <div className="card-header">
+                            <ProjectEntry>
+                                <div className="entry-header">
                                     <div>
                                         <h3>Lettuce (Advanced Java Redis Client)</h3>
                                         <p className="sub">Contributor (Pull Request #3387)</p>
                                     </div>
-                                    <Badge $variant="purple">Open PR</Badge>
+                                    <Badge $variant="purple">Pull Request</Badge>
                                 </div>
                                 <p className="desc">
                                     Spring Boot의 기본 Redis 클라이언트인 <strong>Lettuce</strong>의
-                                    클러스터 성능 최적화 PR으로
+                                    클러스터 성능 최적화 PR로
                                     <br />
-                                    Redis Cluster 환경에서 키 파티셔닝 과정 중 발생하는 오버헤드를
-                                    줄이기 위해 <code>MGET</code>을 <code>GET</code>으로
-                                    최적화했습니다.
+                                    Redis Cluster 환경에서 키 파티셔닝 결과 키가 하나뿐인 파티션은{' '}
+                                    <code>MGET</code> 대신 <code>GET</code>을 사용하도록 해
+                                    오버헤드를 줄였습니다.
                                 </p>
                                 <div className="tech-stack-row">
                                     <TechTag>Java</TechTag>
@@ -453,15 +759,16 @@ export default function AboutClientPage() {
                                 <a
                                     href="https://github.com/redis/lettuce/pull/3387"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                     className="link"
                                 >
                                     <GitPullRequest size={14} /> View Pull Request
                                 </a>
-                            </ProjectCard>
+                            </ProjectEntry>
 
                             {/* Spine */}
-                            <ProjectCard>
-                                <div className="card-header">
+                            <ProjectEntry>
+                                <div className="entry-header">
                                     <div>
                                         <h3>Spine (Go Web Framework)</h3>
                                         <p className="sub">Contributor (Pull Request #2)</p>
@@ -487,67 +794,12 @@ export default function AboutClientPage() {
                                 <a
                                     href="https://github.com/NARUBROWN/Spine/pull/2"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                     className="link"
                                 >
                                     <GitPullRequest size={14} /> View Merged PR
                                 </a>
-                            </ProjectCard>
-                        </SectionContent>
-                    </Section>
-
-                    {/* Paper */}
-                    <Section id="paper">
-                        <SectionHeader
-                            $clickable
-                            role="button"
-                            tabIndex={0}
-                            onClick={() => toggleSection('paper')}
-                            onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'paper')}
-                        >
-                            <SectionTitle>Paper</SectionTitle>
-                            <SectionToggle
-                                type="button"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    toggleSection('paper');
-                                }}
-                                aria-expanded={!collapsedSections.paper}
-                                aria-controls="paper-content"
-                            >
-                                {collapsedSections.paper ? <Plus size={14} /> : <Minus size={14} />}
-                            </SectionToggle>
-                        </SectionHeader>
-                        <SectionContent id="paper-content" $collapsed={collapsedSections.paper}>
-                            <ProjectCard>
-                                <div className="card-header">
-                                    <div>
-                                        <h3>
-                                            클라우드 환경의 소규모 인스턴스에서 보안 솔루션이 웹
-                                            서비스 성능에 미치는 영향
-                                        </h3>
-                                        <p className="sub">KCI 등재 (한국테러학회보 18권 4호)</p>
-                                    </div>
-                                    <Badge $variant="purple">KCI Accredited</Badge>
-                                </div>
-                                <p className="desc">
-                                    클라우드 소규모 인스턴스(AWS t2.micro) 환경에서 보안 솔루션
-                                    적용이 웹 서비스 성능에 미치는 영향을 실험 분석한 논문입니다.
-                                    DPI(Deep Packet Inspection)를 수행하는 Suricata 등 고부하 솔루션
-                                    적용 시 CPU 크레딧 고갈로 인한 가용성 저해 현상을 확인했습니다.
-                                </p>
-                                <div className="tech-stack-row">
-                                    <TechTag>Cloud Security</TechTag>
-                                    <TechTag>AWS</TechTag>
-                                    <TechTag>Performance Analysis</TechTag>
-                                </div>
-                                <a
-                                    href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003284473"
-                                    target="_blank"
-                                    className="link"
-                                >
-                                    <FileText size={14} /> View Paper (KCI)
-                                </a>
-                            </ProjectCard>
+                            </ProjectEntry>
                         </SectionContent>
                     </Section>
 
@@ -582,8 +834,8 @@ export default function AboutClientPage() {
                             $collapsed={collapsedSections.projects}
                         >
                             <ProjectGrid>
-                                <ProjectCard>
-                                    <div className="card-header">
+                                <ProjectEntry>
+                                    <div className="entry-header">
                                         <h3>영캠프 (축제 플랫폼)</h3>
                                         <Badge>Team Project</Badge>
                                     </div>
@@ -608,10 +860,10 @@ export default function AboutClientPage() {
                                         <li>Jenkins·Docker 기반 무중단 배포 파이프라인 구축</li>
                                         <li>Spring Boot(Java) 기반 인증·로그인 백엔드 개발</li>
                                     </ul>
-                                </ProjectCard>
+                                </ProjectEntry>
 
-                                <ProjectCard>
-                                    <div className="card-header">
+                                <ProjectEntry>
+                                    <div className="entry-header">
                                         <h3>SeSAC 강의 플랫폼</h3>
                                         <Badge>Team Project</Badge>
                                     </div>
@@ -637,10 +889,10 @@ export default function AboutClientPage() {
                                         </li>
                                         <li>MariaDB 기반 테이블 설계 및 JPA 구현</li>
                                     </ul>
-                                </ProjectCard>
+                                </ProjectEntry>
 
-                                <ProjectCard>
-                                    <div className="card-header">
+                                <ProjectEntry>
+                                    <div className="entry-header">
                                         <h3>AI Code Review Bot</h3>
                                         <Badge $variant="gray">Personal Project</Badge>
                                     </div>
@@ -674,17 +926,18 @@ export default function AboutClientPage() {
                                     <a
                                         href="https://github.com/devbini/git-svn-reviewbot"
                                         target="_blank"
+                                        rel="noopener noreferrer"
                                         className="link"
                                         style={{ marginTop: '1rem', display: 'inline-flex' }}
                                     >
                                         <Github size={14} /> View Project (GitHub)
                                     </a>
-                                </ProjectCard>
+                                </ProjectEntry>
 
-                                <ProjectCard>
-                                    <div className="card-header">
+                                <ProjectEntry>
+                                    <div className="entry-header">
                                         <h3>AWS Cloud Clubs at DGU Website</h3>
-                                        <Badge $variant="gray">Personal Project</Badge>
+                                        <Badge $variant="gray">Community Project</Badge>
                                     </div>
                                     <p className="role">Cloud & Fullstack</p>
                                     <div className="tech-stack-row">
@@ -721,15 +974,16 @@ export default function AboutClientPage() {
                                     <a
                                         href="https://acc-dgu.com/"
                                         target="_blank"
+                                        rel="noopener noreferrer"
                                         className="link"
                                         style={{ marginTop: '1rem', display: 'inline-flex' }}
                                     >
                                         <FileText size={14} /> View Website
                                     </a>
-                                </ProjectCard>
+                                </ProjectEntry>
 
-                                <ProjectCard>
-                                    <div className="card-header">
+                                <ProjectEntry>
+                                    <div className="entry-header">
                                         <h3>구내식당 메뉴 프리뷰</h3>
                                         <Badge $variant="gray">Personal Project</Badge>
                                     </div>
@@ -760,131 +1014,73 @@ export default function AboutClientPage() {
                                     <a
                                         href="https://github.com/devbini/today-menu"
                                         target="_blank"
+                                        rel="noopener noreferrer"
                                         className="link"
                                         style={{ marginTop: '1rem', display: 'inline-flex' }}
                                     >
                                         <Github size={14} /> View Project (GitHub)
                                     </a>
-                                </ProjectCard>
+                                </ProjectEntry>
                             </ProjectGrid>
                         </SectionContent>
                     </Section>
 
-                    {/* Skills */}
-                    <Section id="skills">
+                    {/* Paper */}
+                    <Section id="paper">
                         <SectionHeader
                             $clickable
                             role="button"
                             tabIndex={0}
-                            onClick={() => toggleSection('skills')}
-                            onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'skills')}
+                            onClick={() => toggleSection('paper')}
+                            onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'paper')}
                         >
-                            <SectionTitle>Technical Skills</SectionTitle>
+                            <SectionTitle>Research & Publications</SectionTitle>
                             <SectionToggle
                                 type="button"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    toggleSection('skills');
+                                    toggleSection('paper');
                                 }}
-                                aria-expanded={!collapsedSections.skills}
-                                aria-controls="skills-content"
+                                aria-expanded={!collapsedSections.paper}
+                                aria-controls="paper-content"
                             >
-                                {collapsedSections.skills ? (
-                                    <Plus size={14} />
-                                ) : (
-                                    <Minus size={14} />
-                                )}
+                                {collapsedSections.paper ? <Plus size={14} /> : <Minus size={14} />}
                             </SectionToggle>
                         </SectionHeader>
-                        <SectionContent id="skills-content" $collapsed={collapsedSections.skills}>
-                            <SkillGrid>
-                                <SkillBox>
-                                    <h4>
-                                        <Terminal size={14} /> DevOps & Infra
-                                    </h4>
-                                    <div className="tags">
-                                        {[
-                                            'AWS',
-                                            'Azure',
-                                            'Docker',
-                                            'Jenkins',
-                                            'Kubernetes',
-                                            'GitOps',
-                                            'ArgoCD',
-                                            'Terraform',
-                                            'Ansible',
-                                            'GitHub',
-                                            'Linux',
-                                            'k3s',
-                                            'GitLab',
-                                            'Prometheus',
-                                            'Grafana',
-                                            'k6',
-                                        ].map((s) => (
-                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
-                                                {s}
-                                            </SkillTag>
-                                        ))}
+                        <SectionContent id="paper-content" $collapsed={collapsedSections.paper}>
+                            <ProjectEntry>
+                                <div className="entry-header">
+                                    <div>
+                                        <h3>
+                                            클라우드 환경의 소규모 인스턴스에서 보안 솔루션이 웹
+                                            서비스 성능에 미치는 영향
+                                        </h3>
+                                        <p className="sub">
+                                            KCI 등재 (한국테러학회보 18권 4호, 2025.12)
+                                        </p>
                                     </div>
-                                </SkillBox>
-                                <SkillBox>
-                                    <h4>
-                                        <Server size={14} /> Backend
-                                    </h4>
-                                    <div className="tags">
-                                        {[
-                                            'Java',
-                                            'Spring Boot',
-                                            'Kotlin',
-                                            'JPA',
-                                            'Node.js',
-                                            'Express.js',
-                                            'Python',
-                                            'Go',
-                                            'WebSocket',
-                                            'MQTT',
-                                            'SSE',
-                                        ].map((s) => (
-                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
-                                                {s}
-                                            </SkillTag>
-                                        ))}
-                                    </div>
-                                </SkillBox>
-                                <SkillBox>
-                                    <h4>
-                                        <Code2 size={14} /> Frontend
-                                    </h4>
-                                    <div className="tags">
-                                        {[
-                                            'React',
-                                            'Next.js',
-                                            'TypeScript',
-                                            'HTML/CSS',
-                                            'Chart.js',
-                                            'Three.js',
-                                        ].map((s) => (
-                                            <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
-                                                {s}
-                                            </SkillTag>
-                                        ))}
-                                    </div>
-                                </SkillBox>
-                                <SkillBox>
-                                    <h4>
-                                        <Database size={14} /> Database
-                                    </h4>
-                                    <div className="tags">
-                                        {['MySQL', 'PostgreSQL', 'Redis', 'MSSQL', 'MariaDB'].map(
-                                            (s) => (
-                                                <SkillTag key={s} $highlight={MAIN_SKILLS.has(s)}>
-                                                    {s}
-                                                </SkillTag>
-                                            ),
-                                        )}
-                                    </div>
-                                </SkillBox>
-                            </SkillGrid>
+                                    <Badge $variant="purple">KCI Accredited</Badge>
+                                </div>
+                                <p className="desc">
+                                    클라우드 소규모 인스턴스(AWS t2.micro) 환경에서 보안 솔루션
+                                    적용이 웹 서비스 성능에 미치는 영향을 실험 분석한 논문입니다.
+                                    DPI(Deep Packet Inspection)를 수행하는 Suricata 등 고부하 솔루션
+                                    적용 시 CPU 크레딧 고갈로 인한 가용성 저해 현상을 확인했습니다.
+                                </p>
+                                <div className="tech-stack-row">
+                                    <TechTag>Cloud Security</TechTag>
+                                    <TechTag>AWS</TechTag>
+                                    <TechTag>Performance Analysis</TechTag>
+                                </div>
+                                <a
+                                    href="https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003284473"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="link"
+                                >
+                                    <FileText size={14} /> View Paper (KCI)
+                                </a>
+                            </ProjectEntry>
                         </SectionContent>
                     </Section>
 
@@ -924,8 +1120,8 @@ export default function AboutClientPage() {
                                         <span className="period">2023.03 - 2026.02</span>
                                     </div>
                                     <div className="content-col">
-                                        <h3 className="company">동국대학교 (Dongguk Univ.)</h3>
-                                        <p className="role">융합보안학 전공 (미래융합대학)</p>
+                                        <h3 className="company">동국대학교 (서울)</h3>
+                                        <p className="role">융합보안학 전공</p>
                                         <p className="desc">
                                             <span style={{ color: '#2563eb', fontWeight: 600 }}>
                                                 GPA 4.2 / 4.5
@@ -973,7 +1169,7 @@ export default function AboutClientPage() {
                             onClick={() => toggleSection('awards')}
                             onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'awards')}
                         >
-                            <SectionTitle>Awards & Certs</SectionTitle>
+                            <SectionTitle>Awards & Certifications</SectionTitle>
                             <SectionToggle
                                 type="button"
                                 onClick={(e) => {
@@ -1144,7 +1340,7 @@ export default function AboutClientPage() {
                             onClick={() => toggleSection('others')}
                             onKeyDown={(e) => handleSectionHeaderKeyDown(e, 'others')}
                         >
-                            <SectionTitle>Others</SectionTitle>
+                            <SectionTitle>Professional Activities</SectionTitle>
                             <SectionToggle
                                 type="button"
                                 onClick={(e) => {
@@ -1162,146 +1358,61 @@ export default function AboutClientPage() {
                             </SectionToggle>
                         </SectionHeader>
                         <SectionContent id="others-content" $collapsed={collapsedSections.others}>
-                            <ListContainer>
-                                <SubsectionTitle>Speaking</SubsectionTitle>
-                                <ListItem>
-                                    <div className="text-col">
-                                        <div className="main-text">TEO Conf 연사</div>
-                                        <div className="sub-text">
-                                            &quot;유명한 기술이 정답인가?&quot; 발표 (2025.12)
-                                        </div>
-                                    </div>
-                                </ListItem>
-                                <ListItem>
-                                    <div className="text-col">
-                                        <div className="main-text">메타코드 현직자 특강</div>
-                                        <div className="sub-text">
-                                            &quot;Kubernetes 무중단 배포 실습 특강&quot; 진행
-                                            (2026.03)
-                                        </div>
-                                    </div>
-                                </ListItem>
-                                <ListItem>
-                                    <div className="text-col">
-                                        <div className="main-text">
-                                            AWS Cloud Clubs 실습 세션 발표
-                                        </div>
-                                        <div className="sub-text">
-                                            k6 탐색적 부하 테스트와 SLI 측정, CloudWatch 및 SNS 알림
-                                            실습 진행 (2025.07)
-                                        </div>
-                                        <div className="sub-text">
-                                            Chaos Engineering 개념 소개와 CloudFormation 및 AWS FIS
-                                            기반 EC2 장애 주입 실습 진행 (2026.02, 실습 계정 환경)
-                                        </div>
-                                    </div>
-                                </ListItem>
-                                <SubsectionTitle>Mentoring</SubsectionTitle>
-                                <ListItem>
-                                    <div className="text-col">
-                                        <div className="main-text">
-                                            코드잇 풀스택 스프린트 부트캠프 멘토
-                                        </div>
-                                        <div className="sub-text">
-                                            FullStack 9기, 13기, 14기, 15기 참여. 주간 GitHub 코드
-                                            리뷰와 팀당 주 1시간 프로젝트 지도 및 기술 질문 응답
-                                        </div>
-                                        <div className="sub-text">
-                                            자동화 테스트와 일정 관리 방법을 지도하고, 프로젝트
-                                            마지막 주를 QA와 테스트에 집중하도록 도운 사례 보유
-                                        </div>
-                                    </div>
-                                </ListItem>
-                                <ListItem>
-                                    <div className="text-col">
-                                        <div className="main-text">
-                                            코드잇 커리어 모의면접 멘토링 모의면접관
-                                        </div>
-                                        <div className="sub-text">
-                                            FullStack 10기·13기 참여, 지원자 대상 실전형 모의면접 및
-                                            피드백 진행
-                                        </div>
-                                    </div>
-                                </ListItem>
-                                <SubsectionTitle>Additional Experience</SubsectionTitle>
-                                <ListItem>
-                                    <div className="text-col">
-                                        <div className="main-text">C++ 기반 IoT 미들웨어 개발</div>
-                                        <div className="sub-text">
-                                            센서 연동과 데이터 처리 파이프라인 구현 경험
-                                        </div>
-                                    </div>
-                                </ListItem>
-                                <ListItem>
-                                    <div className="text-col">
-                                        <div className="main-text">
-                                            Unity / Unreal / Photon 개발 경험
-                                        </div>
-                                        <div className="sub-text">
-                                            모바일 게임, VR/AR, 멀티플레이 기능 개발 경험
-                                        </div>
-                                    </div>
-                                </ListItem>
-                                <ListItem>
-                                    <div className="text-col">
-                                        <div className="main-text">사내 YouTube 채널 운영</div>
-                                        <div className="sub-text">
-                                            기획, 촬영, After Effects 편집, Photoshop 기반 업로드
-                                            운영까지 전 과정 수행
-                                        </div>
-                                    </div>
-                                </ListItem>
-                            </ListContainer>
+                            {activities.map(({ category, entries }) => (
+                                <ActivityGroup key={category}>
+                                    <h3>{category}</h3>
+                                    <ActivityEntries>
+                                        {entries.map(({ title, date, details }) => (
+                                            <li key={title}>
+                                                <ActivityLine>
+                                                    <h4>{title}</h4>
+                                                    {date && <ActivityDate>{date}</ActivityDate>}
+                                                </ActivityLine>
+                                                {details.length > 1 ? (
+                                                    <ActivityDetails>
+                                                        {details.map(
+                                                            ({ text, date: detailDate }) => (
+                                                                <li key={text}>
+                                                                    <ActivityLine>
+                                                                        <span>{text}</span>
+                                                                        {detailDate && (
+                                                                            <ActivityDate>
+                                                                                {detailDate}
+                                                                            </ActivityDate>
+                                                                        )}
+                                                                    </ActivityLine>
+                                                                </li>
+                                                            ),
+                                                        )}
+                                                    </ActivityDetails>
+                                                ) : (
+                                                    <p>{details[0].text}</p>
+                                                )}
+                                            </li>
+                                        ))}
+                                    </ActivityEntries>
+                                </ActivityGroup>
+                            ))}
                         </SectionContent>
                     </Section>
-                </ResumeContent>
-
-                {/* 우측 사이드뷰 */}
-                <AsideWrapper>
-                    <SidebarContent>
-                        <TocBox>
-                            <div className="toc-header">Contents</div>
-                            <TocList>
-                                {TOC_ITEMS.map((item) => (
-                                    <TocItem
-                                        key={item.id}
-                                        $active={activeId === item.id}
-                                        $level={item.level}
-                                    >
-                                        <a
-                                            href={`#${item.id}`}
-                                            onClick={(e) => {
-                                                e.preventDefault();
-                                                document.getElementById(item.id)?.scrollIntoView({
-                                                    behavior: 'smooth',
-                                                });
-                                            }}
-                                        >
-                                            {item.text}
-                                        </a>
-                                    </TocItem>
-                                ))}
-                            </TocList>
-                        </TocBox>
-
-                        <DownloadBtn href={RESUME_FILE_URL} target="_blank" rel="noreferrer">
-                            <Download size={16} /> Download Resume
-                        </DownloadBtn>
-
-                        <ContactForm>
-                            <div className="form-header">
-                                <MessageSquare size={16} />
-                                <span>Send me a message</span>
-                            </div>
-
+                    <Section id="contact" aria-labelledby="contact-title">
+                        <SectionTitle id="contact-title">Contact</SectionTitle>
+                        <ContactForm
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                if (!isSending) void handleSendEmail();
+                            }}
+                        >
                             <InputGroup>
-                                <label>Name</label>
+                                <label htmlFor="contact-name">Name</label>
                                 <div className="input-wrapper">
                                     <User size={14} />
                                     <input
                                         type="text"
+                                        id="contact-name"
+                                        autoComplete="name"
                                         name="name"
-                                        placeholder="홍길동"
+                                        placeholder="성함 또는 소속을 입력해 주세요"
                                         value={formData.name}
                                         onChange={handleInputChange}
                                         required
@@ -1310,11 +1421,13 @@ export default function AboutClientPage() {
                             </InputGroup>
 
                             <InputGroup>
-                                <label>Email</label>
+                                <label htmlFor="contact-email">Email</label>
                                 <div className="input-wrapper">
                                     <Mail size={14} />
                                     <input
                                         type="email"
+                                        id="contact-email"
+                                        autoComplete="email"
                                         name="email"
                                         placeholder="email@example.com"
                                         value={formData.email}
@@ -1325,9 +1438,10 @@ export default function AboutClientPage() {
                             </InputGroup>
 
                             <InputGroup>
-                                <label>Message</label>
+                                <label htmlFor="contact-message">Message</label>
                                 <textarea
                                     rows={3}
+                                    id="contact-message"
                                     name="message"
                                     placeholder="안녕하세요..."
                                     value={formData.message}
@@ -1336,7 +1450,7 @@ export default function AboutClientPage() {
                                 />
                             </InputGroup>
 
-                            <SubmitBtn type="button" onClick={handleSendEmail} disabled={isSending}>
+                            <SubmitBtn type="submit" disabled={isSending}>
                                 {isSending ? (
                                     'Sending...'
                                 ) : (
@@ -1346,6 +1460,16 @@ export default function AboutClientPage() {
                                 )}
                             </SubmitBtn>
                         </ContactForm>
+                    </Section>
+                </ResumeContent>
+
+                {/* 우측 사이드뷰 */}
+                <AsideWrapper>
+                    <SidebarContent>
+                        <TocBox>
+                            <div className="toc-header">Contents</div>
+                            {contents}
+                        </TocBox>
                     </SidebarContent>
                 </AsideWrapper>
             </ContentGrid>
@@ -1354,132 +1478,153 @@ export default function AboutClientPage() {
 }
 
 // 스타일컴포넌트
-const PageContainer = styled.div`
-    min-height: 100vh;
-    background-color: var(--palette-ffffff);
-    color: var(--palette-1e293b);
-    padding-bottom: 8rem;
+const PageContainer = styled.main`
+    padding-bottom: 5rem;
 `;
 
 const ProgressBar = styled.div`
     position: fixed;
-    top: 0;
+    top: calc(4rem - 2px);
     left: 0;
-    height: 4px;
-    background: linear-gradient(to right, var(--palette-3b82f6), var(--palette-8b5cf6));
-    z-index: 100;
-    transition: width 0.1s ease-out;
+    height: 2px;
+    background: var(--editorial-accent);
+    z-index: 51;
+    pointer-events: none;
 `;
 
 const HeroSection = styled.header`
-    position: relative;
-    width: 100%;
-    height: 400px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    background-color: #1e293b;
-    margin-bottom: 5rem;
-    padding-top: 4rem;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1.25rem, 5vw, 4rem);
+    padding-block: clamp(2.75rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem);
 
-    @media (max-width: 768px) {
-        height: 350px;
+    @media (max-width: 560px) {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
     }
 `;
 
-const HeroOverlay = styled.div`
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
-`;
-
 const HeroContent = styled.div`
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 1024px;
-    padding: 0 1.5rem 4rem;
-    color: white;
+    min-width: 0;
 
     .hero-desc {
-        font-size: 1rem;
-        color: #cbd5e1;
-        line-height: 1.6;
-        max-width: 600px;
-        margin-top: 1rem;
+        max-width: 31rem;
+        margin-top: 0.85rem;
+        color: var(--editorial-muted);
+        line-height: 1.75;
+        word-break: keep-all;
     }
 `;
 
 const HeroTitle = styled.h1`
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1.2;
-    margin-bottom: 0.5rem;
-    .eng {
-        font-weight: 400;
-        color: var(--palette-94a3b8);
-        font-size: 1.8rem;
-        margin-left: 0.5rem;
+    font-size: clamp(2.35rem, 6.5vw, 5rem);
+    font-weight: 760;
+    line-height: 1.06;
+    letter-spacing: -0.065em;
+`;
+
+const Role = styled.p`
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--editorial-line);
+    border-radius: 999px;
+    background: var(--editorial-surface);
+    color: var(--editorial-accent);
+    font-size: 0.75rem;
+    font-weight: 650;
+
+    svg {
+        flex: none;
     }
-    @media (max-width: 768px) {
-        font-size: 2.2rem;
+
+    .experience {
+        padding-inline-start: 0.45rem;
+        border-inline-start: 1px solid var(--editorial-line);
+        white-space: nowrap;
     }
 `;
 
-const MetaInfo = styled.div`
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+const ProfilePhoto = styled.div`
+    width: clamp(8rem, 21vw, 12.5rem);
+    overflow: hidden;
+    border: 1px solid var(--editorial-line);
+    border-radius: 0.6rem;
+    background: var(--editorial-tint);
 
-    .job-title {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-weight: 700;
-        color: var(--palette-60a5fa);
-        text-transform: uppercase;
-        font-size: 0.875rem;
-        letter-spacing: 0.05em;
+    img {
+        width: 100%;
+        height: auto;
     }
+`;
 
-    .social-links {
-        display: flex;
-        gap: 1rem;
-        a {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.8rem;
-            color: #cbd5e1;
-            text-decoration: none;
-            transition: color 0.2s;
-            &:hover {
-                color: white;
-            }
+const ProfileLinks = styled.nav.attrs({ 'aria-label': '프로필 링크' })`
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    margin-top: 1rem;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-height: 42px;
+        color: var(--editorial-accent);
+        font-size: 0.85rem;
+        font-weight: 650;
+
+        &:hover {
+            text-decoration: underline;
         }
     }
+
+    .contact-link {
+        padding-inline: 0.65rem;
+        border-radius: 0.35rem;
+        background: var(--editorial-tint);
+    }
 `;
 
+const MobileContents = styled.details`
+    width: var(--editorial-width);
+    margin: 1rem auto 0;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--editorial-line);
+    border-radius: 0.5rem;
+    color: var(--editorial-accent);
+
+    summary {
+        cursor: pointer;
+        font-weight: 650;
+    }
+    &[open] summary {
+        margin-bottom: 0.75rem;
+    }
+    @media (min-width: 1024px) {
+        display: none;
+    }
+`;
 const ContentGrid = styled.div`
-    max-width: 1200px;
+    width: var(--editorial-width);
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding-top: clamp(1.75rem, 4vw, 3rem);
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 4rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
     position: relative;
 
     @media (min-width: 1024px) {
-        grid-template-columns: minmax(0, 3fr) 260px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
     }
 `;
 
 const ResumeContent = styled.div`
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: clamp(1.75rem, 4vw, 2.75rem);
     min-width: 0;
 `;
 
@@ -1492,10 +1637,12 @@ const AsideWrapper = styled.aside`
 
 const SidebarContent = styled.div`
     position: sticky;
-    top: 8rem;
+    top: 6rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    max-height: calc(100dvh - 8rem);
+    overflow: auto;
 `;
 
 const TocBox = styled.div`
@@ -1521,7 +1668,7 @@ const TocList = styled.ul`
     gap: 0.6rem;
 `;
 
-const TocItem = styled.li<{ $active: boolean; $level: number }>`
+const TocItem = styled.li<{ $active: boolean }>`
     font-size: 0.9rem;
     position: relative;
     transition: all 0.2s;
@@ -1554,46 +1701,8 @@ const TocItem = styled.li<{ $active: boolean; $level: number }>`
     }
 `;
 
-const DownloadBtn = styled.a`
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
+const ContactForm = styled.form`
     width: 100%;
-    padding: 0.75rem;
-    background-color: #1e293b;
-    color: white;
-    font-size: 0.875rem;
-    font-weight: 600;
-    border-radius: 0.75rem;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-
-    &:hover {
-        background-color: #334155;
-        transform: translateY(-2px);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    }
-`;
-
-const ContactForm = styled.div`
-    background-color: var(--palette-f8fafc);
-    padding: 1.5rem;
-    border-radius: 1rem;
-    border: 1px solid var(--palette-f1f5f9);
-
-    .form-header {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-size: 0.875rem;
-        font-weight: 700;
-        color: var(--palette-475569);
-        margin-bottom: 1rem;
-    }
 `;
 
 const InputGroup = styled.div`
@@ -1666,12 +1775,18 @@ const SubmitBtn = styled.button`
 
 const Section = styled.section`
     scroll-margin-top: 6rem;
+
+    & + & {
+        padding-top: clamp(1.15rem, 3vw, 1.75rem);
+        border-top: 1px solid var(--editorial-line);
+    }
 `;
 
 const SectionTitle = styled.h2`
-    font-size: 1.75rem;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
     font-weight: 800;
-    color: var(--palette-0f172a);
+    color: var(--editorial-ink);
+    letter-spacing: -0.035em;
     margin-bottom: 1.5rem;
     padding-bottom: 0.5rem;
     margin-top: 0;
@@ -1684,7 +1799,6 @@ const SectionHeader = styled.div<{ $clickable?: boolean }>`
     gap: 1rem;
     margin-bottom: 1.5rem;
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--palette-e2e8f0);
     cursor: ${(props) => (props.$clickable ? 'pointer' : 'default')};
 
     ${SectionTitle} {
@@ -1720,51 +1834,33 @@ const SectionToggle = styled.button`
     }
 `;
 
-const SectionContent = styled.div<{ $collapsed: boolean }>`
-    overflow: hidden;
-    max-height: ${(props) => (props.$collapsed ? '0' : '2400px')};
-    opacity: ${(props) => (props.$collapsed ? 0 : 1)};
-    transition:
-        max-height 0.32s ease,
-        opacity 0.22s ease;
-`;
-
+const SectionContent = styled.div.attrs<{ $collapsed: boolean }>(({ $collapsed }) => ({
+    hidden: $collapsed,
+}))``;
 const IntroBox = styled.div`
-    display: flex;
-    gap: 2rem;
-    align-items: flex-start;
+    max-width: 43rem;
+    color: var(--editorial-ink);
+    line-height: 1.8;
+    word-break: keep-all;
 
-    .text {
-        flex: 1;
-        line-height: 1.7;
-        color: var(--palette-334155);
-        p {
-            margin-bottom: 1rem;
-        }
-    }
-    .profile-img {
-        flex-shrink: 0;
-        border: 1px solid var(--palette-e2e8f0);
-        border-radius: 1rem;
-        padding: 0.5rem;
-        background: var(--palette-ffffff);
-        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    p + p {
+        margin-top: 0.85rem;
     }
 
-    @media (max-width: 640px) {
-        flex-direction: column-reverse;
-        .profile-img {
-            width: 100px;
-        }
+    .hobby {
+        color: var(--editorial-muted);
+        font-size: 0.9rem;
+    }
+
+    .hobby a {
+        color: var(--editorial-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
     }
 `;
-
 const Highlight = styled.span`
-    background-color: var(--palette-eff6ff);
-    color: var(--palette-1d4ed8);
-    font-weight: 600;
-    padding: 0 0.2rem;
-    border-radius: 0.2rem;
+    color: var(--editorial-ink);
+    font-weight: 700;
 `;
 
 const Timeline = styled.div`
@@ -1862,15 +1958,77 @@ const ListContainer = styled.div`
     gap: 1rem;
 `;
 
-const SubsectionTitle = styled.h3`
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--palette-64748b);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 0.5rem;
+const ActivityGroup = styled.div`
+    display: grid;
+    grid-template-columns: minmax(0, 8.75rem) minmax(0, 1fr);
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--editorial-line);
+
+    h3 {
+        color: var(--editorial-muted);
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 0.75rem;
+        font-weight: 650;
+        letter-spacing: 0.045em;
+        line-height: 1.55;
+        text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+        grid-template-columns: minmax(0, 1fr);
+    }
 `;
 
+const ActivityEntries = styled.ul`
+    display: grid;
+    gap: 1.2rem;
+    color: var(--editorial-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+
+    h4 {
+        flex: 1;
+        color: var(--editorial-ink);
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+    p {
+        margin-top: 0.25rem;
+    }
+`;
+
+const ActivityLine = styled.div`
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.8rem;
+
+    > span:first-child {
+        flex: 1 1 12rem;
+    }
+`;
+
+const ActivityDate = styled.span`
+    margin-inline-start: auto;
+    color: var(--editorial-muted);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 0.75rem;
+    white-space: nowrap;
+`;
+
+const ActivityDetails = styled.ul`
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    padding-inline-start: 1.1rem;
+    list-style: disc;
+
+    li::marker {
+        color: var(--editorial-muted);
+    }
+`;
 const ListItem = styled.div`
     display: flex;
     gap: 1rem;
@@ -1918,22 +2076,16 @@ const Divider = styled.div`
     margin: 1rem 0;
 `;
 
-const CardSurface = css`
-    background: linear-gradient(180deg, var(--palette-ffffff) 0%, var(--palette-f8fbff) 100%);
-    border: 1px solid var(--palette-e2e8f0);
-    border-radius: 1rem;
-    box-shadow: 0 14px 30px -24px rgba(15, 23, 42, 0.28);
-`;
+const ProjectEntry = styled.div`
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--editorial-line);
 
-const ProjectCard = styled.div`
-    ${CardSurface};
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-
-    .card-header {
+    .entry-header {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: flex-start;
+        gap: 0.45rem 1rem;
         margin-bottom: 0.8rem;
 
         h3 {
@@ -1984,14 +2136,6 @@ const ProjectCard = styled.div`
 `;
 
 const ProjectGrid = styled.div`
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-
-    ${ProjectCard} {
-        margin-bottom: 0;
-    }
-
     .details {
         list-style: none;
         font-size: 0.85rem;
@@ -2035,21 +2179,21 @@ const Badge = styled.span<{ $variant?: string }>`
 
 const SkillGrid = styled.div`
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(1.25rem, 4vw, 2.5rem);
     @media (min-width: 768px) {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 `;
 
-const SkillBox = styled.div`
-    ${CardSurface};
-    padding: 0.875rem 1rem;
+const SkillGroup = styled.div`
+    padding-block: 1rem 1.2rem;
+    border-top: 1px solid var(--editorial-line);
 
     h4 {
         font-size: 0.9rem;
         font-weight: 700;
-        color: var(--palette-64748b);
+        color: var(--editorial-ink);
         margin-bottom: 0.65rem;
         display: flex;
         align-items: center;

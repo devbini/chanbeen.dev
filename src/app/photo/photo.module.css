@@ -25,11 +25,12 @@
 .archive {
     max-width: 1680px;
     margin: 0 auto;
-    padding: 116px 48px 88px;
+    padding-block: 116px 88px;
 }
 
 .intro {
-    margin-bottom: 28px;
+    width: min(calc(100% - 48px), 1152px);
+    margin: 0 auto 40px;
 }
 
 .headingRow {
@@ -164,14 +165,16 @@
 .photoGrid {
     display: grid;
     align-items: start;
-    gap: 5px;
+    width: calc(100% - 96px);
+    margin-inline: auto;
+    gap: 16px;
 }
 
 .photoColumn {
     display: flex;
     min-width: 0;
     flex-direction: column;
-    gap: 5px;
+    gap: 16px;
 }
 
 .photoCard {
@@ -277,6 +280,15 @@
     box-shadow: 0 12px 48px rgb(0 0 0 / 16%);
 }
 
+.detailViewport {
+    --detail-reserved-space: 19rem;
+    --detail-max-height: min(65vh, max(12rem, calc(100dvh - var(--detail-reserved-space))));
+
+    @media (min-width: 768px) {
+        --detail-reserved-space: 16rem;
+    }
+}
+
 .detailViewport:fullscreen {
     width: 100%;
     height: 100%;
@@ -285,8 +297,29 @@
     color: var(--gallery-fg);
 }
 
-.detailViewport:fullscreen .detailImage {
-    max-height: 85vh;
+.detailArticle {
+    width: min(100%, 1500px);
+    margin-inline: auto;
+}
+
+.detailPlaceholder {
+    width: min(100%, calc(var(--detail-max-height, 65vh) * (var(--detail-ratio))));
+    height: auto;
+    aspect-ratio: var(--detail-ratio);
+}
+
+.detailMetadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.9rem 2rem;
+    width: min(100%, 48rem);
+    margin-inline: auto;
+    padding-block: 1rem 1.25rem;
+}
+
+.detailMetadata > :first-child {
+    flex: 1 1 9rem;
 }
 
 .fullscreenError {
@@ -295,12 +328,26 @@
     font-size: 12px;
 }
 
-.detailCaption {
+.detailHeader {
     display: flex;
     align-items: center;
-    gap: 22px;
-    min-height: 44px;
-    margin-bottom: 24px;
+    justify-content: space-between;
+    gap: 12px;
+    width: min(100%, 1500px);
+    margin: 0 auto 20px;
+}
+
+.detailActions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.detailCaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px clamp(10px, 2vw, 22px);
     color: var(--gallery-muted);
     font-size: 10px;
     letter-spacing: 0.15em;
@@ -326,17 +373,21 @@
 }
 
 .technicalSheet {
-    padding: 24px;
-    border: 1px solid var(--gallery-line);
-    border-radius: 12px;
-    background: transparent;
+    flex: 2 1 19rem;
+    min-width: 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--gallery-line);
     font-family: var(--ui-font);
 }
 
-.specRow {
+.specGrid {
     display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem clamp(1rem, 3vw, 2rem);
+    margin-top: 0.85rem;
+}
+
+.specRow {
     font-size: 12px;
 }
 
@@ -345,6 +396,7 @@
 }
 
 .specRow dd {
+    margin-top: 0.15rem;
     overflow-wrap: anywhere;
 }
 
@@ -361,7 +413,16 @@
 
 @media (max-width: 767px) {
     .archive {
-        padding: 100px 20px 56px;
+        padding-block: 100px 56px;
+    }
+
+    .intro {
+        width: calc(100% - 32px);
+        margin-bottom: 32px;
+    }
+
+    .photoGrid {
+        width: calc(100% - 40px);
     }
 
     .headingRow {
@@ -392,21 +453,12 @@
 
     .photoGrid,
     .photoColumn {
-        gap: 10px;
+        gap: 12px;
     }
 
     .cardCaption {
         padding: 10px;
         font-size: 9px;
-    }
-
-    .technicalSheet {
-        padding: 22px;
-    }
-
-    .specRow {
-        grid-template-columns: 96px minmax(0, 1fr);
-        gap: 12px;
     }
 }
 
@@ -427,7 +479,7 @@
     width: auto;
     height: auto;
     max-width: 100%;
-    max-height: 78vh;
+    max-height: var(--detail-max-height, 65vh);
     object-fit: contain;
 }
 .detailOriginal {
